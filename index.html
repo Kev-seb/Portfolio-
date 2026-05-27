@@ -883,6 +883,24 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
   padding: 2px 6px;
   border-radius: 2px;
 }
+
+/* ── MOBILE FIXES FOR HERO SECTIONS ── */
+@media (max-width: 768px) {
+  /* Section 1: Photo & Name */
+  .hero-photo-content { padding: 0 1.5rem 3rem; }
+  h1.name { font-size: clamp(3.5rem, 15vw, 5rem); }
+  .hero-watermark { font-size: clamp(80px, 25vw, 150px); }
+  
+  /* Section 2: Wanted Card */
+  .hero-wanted { padding: 60px 1rem 3rem; }
+  .wanted-h-card { grid-template-columns: 1fr; }
+  .wanted-h-img { height: 280px; min-height: 280px; }
+  .wanted-h-body { padding: 1.5rem; }
+  
+  /* Buttons wrap on mobile */
+  .cta-row { flex-direction: column; gap: 12px; }
+  .cta-row a { width: 100%; text-align: center; justify-content: center; }
+}
 </style>
 </head>
 <body>
