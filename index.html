@@ -1165,7 +1165,11 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
           <!-- Module A: Recipe Generator -->
           <div class="demo-module">
             <div class="demo-module-title">Recipe Generator (YOLOv8 → LLM)</div>
-            <input class="dfield" id="k-ing" type="text" placeholder="Detected ingredients, e.g. paneer, tomato, onion, ginger, garlic">
+            <select class="dsel" id="k-ing">
+              <option value="paneer, tomato, onion, ginger, garlic">Paneer, tomato, onion, ginger, garlic</option>
+              <option value="chicken, yogurt, lemon, coriander, rice">Chicken, yogurt, lemon, coriander, rice</option>
+              <option value="eggs, bread, butter, milk, cheese">Eggs, bread, butter, milk, cheese</option>
+            </select>
             <select class="dsel" id="k-diet">
               <option>Any (no restriction)</option>
               <option>Vegetarian</option>
@@ -1186,7 +1190,11 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
           <!-- Module B: Object Detection Confidence Audit -->
           <div class="demo-module">
             <div class="demo-module-title">YOLOv8 Detection Audit Simulator</div>
-            <textarea class="dta" id="k-scene" placeholder="Describe a kitchen scene, e.g. 'cluttered counter with eggs, half-cut onion, oil bottle, green chilies, curry leaves, and tomatoes in dim light'"></textarea>
+            <select class="dsel" id="k-scene">
+              <option value="cluttered counter with eggs, half-cut onion, oil bottle, green chilies, curry leaves, and tomatoes in dim light">Cluttered counter with eggs, onion, tomatoes in dim light</option>
+              <option value="bright daylight, a cutting board with chopped spinach, paneer cubes, and a knife">Bright daylight, chopped spinach and paneer cubes</option>
+              <option value="motion blur of pouring milk into a bowl of oats with almonds">Motion blur of pouring milk into oats</option>
+            </select>
             <select class="dsel" id="k-conf">
               <option value="0.45">Confidence threshold: 0.45 (standard)</option>
               <option value="0.60">Confidence threshold: 0.60 (strict)</option>
@@ -1232,7 +1240,11 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
           <!-- Module A: Diagram Explainer -->
           <div class="demo-module">
             <div class="demo-module-title">Diagram Explainer (LLaVA + OCR)</div>
-            <textarea class="dta" id="s-diag" placeholder="Describe a diagram, e.g. 'U-Net encoder-decoder with skip connections', 'RC low-pass filter circuit', 'transformer attention mechanism block diagram'"></textarea>
+            <select class="dsel" id="s-diag">
+              <option value="U-Net encoder-decoder with skip connections">U-Net encoder-decoder with skip connections</option>
+              <option value="RC low-pass filter circuit diagram">RC low-pass filter circuit diagram</option>
+              <option value="transformer attention mechanism block diagram">Transformer attention mechanism block diagram</option>
+            </select>
             <select class="dsel" id="s-level">
               <option>Undergraduate student</option>
               <option>High school student</option>
@@ -1252,8 +1264,16 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
           <!-- Module B: OCR + Semantic Search Sim -->
           <div class="demo-module">
             <div class="demo-module-title">Embedded Text → Semantic Query</div>
-            <input class="dfield" id="s-ocr" type="text" placeholder="Text extracted by EasyOCR, e.g. 'Vin, R=10kΩ, C=100nF, Vout, GND'">
-            <textarea class="dta" id="s-query" placeholder="Student's question, e.g. 'What frequency does this filter cut off at? Why is this useful in audio?'"></textarea>
+            <select class="dsel" id="s-ocr">
+              <option value="Vin, R=10kΩ, C=100nF, Vout, GND">Vin, R=10kΩ, C=100nF, Vout, GND</option>
+              <option value="Query, Key, Value, MatMul, SoftMax">Query, Key, Value, MatMul, SoftMax</option>
+              <option value="Conv2D, MaxPool, UpConv, Concat">Conv2D, MaxPool, UpConv, Concat</option>
+            </select>
+            <select class="dsel" id="s-query">
+              <option value="What frequency does this filter cut off at? Why is this useful in audio?">What frequency does this filter cut off at?</option>
+              <option value="How does the skip connection prevent the vanishing gradient problem here?">How does the skip connection help here?</option>
+              <option value="Why do we scale the dot product in the attention block?">Why do we scale the dot product?</option>
+            </select>
             <button class="drb" id="sb-btn" onclick="runSLMVTB()">Answer from OCR context →</button>
             <div class="dspin" id="sb-spin"><div class="spinner"></div>Running semantic search...</div>
             <div class="dres" id="sb-res"></div>
@@ -1350,7 +1370,11 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
           <div class="demo-module">
             <div class="demo-module-title">Telegram Chat Simulator with PetVerse Bot</div>
             <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:10px">
-              <input class="dfield" id="p5-name" type="text" placeholder="Enter Pet Name (e.g. Bandit, Rocky)">
+              <select class="dsel" id="p5-name">
+                <option value="Bandit">Bandit</option>
+                <option value="Rocky">Rocky</option>
+                <option value="Luna">Luna</option>
+              </select>
               <select class="dsel" id="p5-cmd">
                 <option value="/status">/status (Check Pet Level & Stats)</option>
                 <option value="/feed">/feed (Give pet food, +XP, -Hunger)</option>
