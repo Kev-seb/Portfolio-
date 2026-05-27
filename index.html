@@ -438,6 +438,7 @@ h1.name em{font-family:'Rye',serif;font-style:normal;font-weight:400;color:var(-
 .demo-panel-inner{display:grid;gap:1.5rem}
 .demo-panel-inner.cols2{grid-template-columns:1fr 1fr}
 .demo-panel-inner.cols3{grid-template-columns:1fr 1fr 1fr}
+.demo-panel-inner.cols4{grid-template-columns:1fr 1fr 1fr 1fr; gap: 12px;}
 .demo-panel-inner.cols1{grid-template-columns:1fr}
 
 .demo-live-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rdr-red);margin-bottom:1rem}
@@ -750,7 +751,7 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
 @media(max-width:900px){
   .proj-top{grid-template-columns:1fr}
   .proj-side{display:none}
-  .demo-panel-inner.cols2,.demo-panel-inner.cols3{grid-template-columns:1fr}
+  .demo-panel-inner.cols2,.demo-panel-inner.cols3,.demo-panel-inner.cols4{grid-template-columns:1fr}
 }
 @media(max-width:768px){
   .hero-grid,.about-grid,.bot-grid{grid-template-columns:1fr}
@@ -1034,10 +1035,10 @@ footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5re
         </div>
       </div>
 
-      <!-- DEMO PANEL — 3 modules -->
+      <!-- DEMO PANEL — 4 modules -->
       <div class="demo-panel">
         <div class="demo-live-badge">4 live AI demos — interact with the system</div>
-        <div class="demo-panel-inner cols3" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:12px">
+        <div class="demo-panel-inner cols4">
 
           <!-- Module A: Spectral Index Analyser -->
           <div class="demo-module">
