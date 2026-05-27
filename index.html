@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Sebastian — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arbutus+Slab&family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Serif:ital@0;1&family=Rye&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0b0b0a;           /* Stark black */
+  --paper:#121211;         /* Deep dark background */
+  --paper2:#1e1d1b;        /* Dark card/panel background */
+  --rdr-red:#e51b24;       /* RDR2 scarlet red */
+  --rdr-gold:#c5a059;      /* Weathered RDR2 gold */
+  --lime:#e51b24;          /* RDR2 scarlet red (replacing green/lime) */
+  --red:#e51b24;           /* RDR2 scarlet red */
+  --blue:#b38f43;          /* Weathered RDR2 gold */
+  --violet:#c5a059;        /* Aged gold */
+  --muted:#a3a197;         /* Gritty gray text */
+  --parchment:#eadcbe;     /* Aged paper parchment background */
+  --parchment-ink:#1a1917; /* Ink text for parchment cards */
+  --border:#e51b24;        /* Crimson borders */
+  --text-light:#ffffff;    /* Stark white headers */
+}
+html{scroll-behavior:smooth;cursor:none}
+html *, html *::before, html *::after{cursor:none !important}
+body{background:var(--paper);color:var(--text-light);font-family:'Arbutus Slab',serif;font-size:14px;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:0.5}
+
+/* CURSOR (Dead Eye Targeting) */
+.cur{position:fixed;width:6px;height:6px;background:var(--rdr-red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s ease}
+.cur-ring{
+  position:fixed;
+  width:32px;
+  height:32px;
+  border:1px solid var(--rdr-red);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .22s,height .22s,transform .1s ease,opacity .2s;
+}
+.cur-ring::before, .cur-ring::after {
+  content: '';
+  position: absolute;
+  background: var(--rdr-red);
+  opacity: 0.6;
+}
+.cur-ring::before {
+  top: -6px; bottom: -6px; left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+.cur-ring::after {
+  left: -6px; right: -6px; top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.cur.on{width:8px;height:8px;background:var(--rdr-red)}
+.cur-ring.on{
+  width:44px;
+  height:44px;
+  border-color:var(--rdr-red);
+  transform:translate(-50%,-50%) rotate(45deg);
+  opacity: 0.8;
+}
+
+/* NAV */
+/* NAV */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:500;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 2.5rem;
+  height:56px;
+  border-bottom:2px solid var(--rdr-red);
+  background:#0c0c0c;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.nav-logo{font-family:'Rye',serif;font-size:1.4rem;letter-spacing:.05em;color:var(--rdr-red);text-decoration:none}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-links{list-style:none;display:flex;gap:1.8rem}
+.nav-links a{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#cccccc;transition:color .2s}
+.nav-links a:hover{color:var(--rdr-red)}
+.nav-hud {
+  display:flex;
+  align-items:center;
+  gap:1.5rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:12px;
+  letter-spacing:.12em;
+  border-left:1px solid rgba(255,255,255,0.15);
+  padding-left:1.5rem;
+}
+.hud-item {
+  color:#ffffff;
+}
+.hud-label {
+  color:var(--rdr-gold);
+  margin-right:4px;
+}
+.hud-value {
+  color:#ffffff;
+}
+.hud-honor {
+  display:flex;
+  align-items:center;
+  position:relative;
+  width:80px;
+  height:6px;
+  background:linear-gradient(to right, var(--rdr-red) 50%, #ffffff 50%);
+  border:1px solid #000;
+  border-radius:3px;
+}
+.honor-marker {
+  position:absolute;
+  top:50%;
+  transform:translate(-50%, -50%);
+  font-size:9px;
+  line-height:1;
+}
+.nav-avail{display:flex;align-items:center;gap:7px;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cccccc}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--rdr-red);border:1px solid #000;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* HERO — two stacked full-screen sections */
+.hero-photo {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-bottom: 2px solid var(--rdr-red);
+}
+.hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('kevin_hero.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  z-index: 0;
+}
+.hero-photo-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top,  rgba(4,3,2,0.97) 0%, rgba(4,3,2,0.5) 50%, rgba(229,27,36,0.05) 100%),
+    linear-gradient(to right, rgba(0,0,0,0.45), transparent 65%);
+}
+.hero-photo-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 4.5rem 5rem;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  right: 3rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: rgba(255,255,255,0.35);
+  animation: bounceHint 2s ease-in-out infinite;
+}
+.scroll-hint::before {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(229,27,36,0.6));
+}
+@keyframes bounceHint {
+  0%,100% { transform: translateY(0); opacity: .35; }
+  50%      { transform: translateY(6px); opacity: .7; }
+}
+.hero-watermark{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,22vw,320px);color:transparent;-webkit-text-stroke:1px rgba(229,27,36,0.06);white-space:nowrap;pointer-events:none;user-select:none;line-height:1;letter-spacing:0.05em;z-index:1}
+
+/* HERO WANTED — second full-screen section */
+.hero-wanted {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 2.5rem 4rem;
+  border-bottom: 2px solid var(--rdr-red);
+  background: var(--paper);
+  background-image:
+    radial-gradient(rgba(229,27,36,0.07) 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(229,27,36,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229,27,36,0.02) 1px, transparent 1px);
+  background-size: 24px 24px, 72px 72px, 72px 72px;
+  position: relative;
+}
+.wanted-h-card {
+  max-width: 960px;
+  width: 100%;
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border: 8px double var(--parchment-ink);
+  border-radius: 3px;
+  box-shadow: 16px 16px 0px rgba(0,0,0,0.85);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+}
+.wanted-h-img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  filter: grayscale(100%) sepia(30%) contrast(1.15);
+  mix-blend-mode: multiply;
+  display: block;
+}
+.wanted-h-body {
+  padding: 2.5rem 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Bebas Neue',sans-serif;font-size:12px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;background:var(--rdr-red);color:#ffffff;border:1px solid #000;padding:6px 14px;border-radius:2px;margin-bottom:2rem;opacity:0;animation:fadeUp .6s .1s both;box-shadow:4px 4px 0px rgba(0,0,0,0.5)}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:#ffffff;animation:blink 1.5s infinite}
+h1.name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,11vw,9.5rem);line-height:.88;letter-spacing:0.02em;color:#ffffff;text-shadow: 3px 3px 0px rgba(0,0,0,0.8);opacity:0;animation:fadeUp .7s .25s both}
+h1.name em{font-family:'Rye',serif;font-style:normal;font-weight:400;color:var(--rdr-red)}
+.hero-right{
+  padding:2.2rem;
+  background:var(--parchment);
+  color:var(--parchment-ink);
+  border:8px double var(--parchment-ink);
+  border-radius:3px;
+  box-shadow: 12px 12px 0px rgba(0,0,0,0.9);
+  opacity:0;
+  animation:fadeUp .7s .4s both;
+  position:relative;
+  text-align:center;
+}
+.wanted-title{
+  font-family:'Rye',serif;
+  font-size:3.2rem;
+  letter-spacing:0.08em;
+  color:var(--parchment-ink);
+  line-height:1.1;
+  border-bottom:3px double var(--parchment-ink);
+  padding-bottom:0.15rem;
+  margin-bottom:0.15rem;
+}
+.wanted-subtitle{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0.25em;
+  color:var(--rdr-red);
+  margin-bottom:1.2rem;
+}
+.wanted-poster-img-container{
+  width:160px;
+  height:190px;
+  margin:0 auto 1.2rem;
+  border:4px solid var(--parchment-ink);
+  padding:4px;
+  background:#ebdcb9;
+  box-shadow:4px 4px 0px rgba(0,0,0,0.15);
+  overflow:hidden;
+}
+.wanted-poster-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(100%) sepia(30%) contrast(1.15);
+  mix-blend-mode:multiply;
+}
+.wanted-crimes{
+  text-align:left;
+  margin-bottom:1.2rem;
+  border-top:1px dashed var(--parchment-ink);
+  border-bottom:1px dashed var(--parchment-ink);
+  padding:0.75rem 0;
+}
+.crime-header{
+  font-family:'Courier Prime',monospace;
+  font-size:13px;
+  font-weight:700;
+  color:var(--rdr-red);
+  margin-bottom:6px;
+  letter-spacing:0.05em;
+}
+.crime-desc{
+  font-family:'Courier Prime',monospace;
+  font-size:13px;
+  color:var(--parchment-ink);
+  line-height:1.7;
+}
+.hero-stats{display:flex;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem;border-top:1px solid rgba(26,25,23,0.15);border-bottom:1px solid rgba(26,25,23,0.15);padding:1rem 0}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;line-height:1;color:var(--rdr-red)}
+.stat-lbl{font-family:'Courier Prime',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4e4b43;margin-top:2px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.15em;text-transform:uppercase;padding:12px 24px;background:var(--parchment-ink);color:var(--parchment);border:1px solid var(--parchment-ink);border-radius:2px;text-decoration:none;cursor:none;transition:all .2s;display:inline-block}
+.btn-p:hover{background:var(--rdr-red);color:#ffffff;border-color:var(--rdr-red)}
+.btn-o{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.15em;text-transform:uppercase;padding:12px 24px;background:transparent;color:var(--parchment-ink);border:1px solid var(--parchment-ink);border-radius:2px;text-decoration:none;cursor:none;transition:all .2s;display:inline-block}
+.btn-o:hover{background:var(--parchment-ink);color:var(--parchment)}
+
+/* Buttons on dark backgrounds */
+.btn-p-dark {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  padding:12px 24px;
+  background:var(--rdr-red);
+  color:#ffffff;
+  border:1px solid var(--rdr-red);
+  border-radius:2px;
+  text-decoration:none;
+  cursor:none;
+  transition:all .2s;
+  display:inline-block;
+  box-shadow:4px 4px 0px rgba(0,0,0,0.5);
+}
+.btn-p-dark:hover {
+  background:#ffffff;
+  color:#000000;
+  border-color:#ffffff;
+}
+.btn-o-dark {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  padding:12px 24px;
+  background:transparent;
+  color:#ffffff;
+  border:1px solid #ffffff;
+  border-radius:2px;
+  text-decoration:none;
+  cursor:none;
+  transition:all .2s;
+  display:inline-block;
+  box-shadow:4px 4px 0px rgba(0,0,0,0.3);
+}
+.btn-o-dark:hover {
+  background:var(--rdr-red);
+  color:#ffffff;
+  border-color:var(--rdr-red);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mq-wrap{border-top:2px solid var(--rdr-red);border-bottom:2px solid var(--rdr-red);background:#0c0c0c;overflow:hidden;padding:12px 0;white-space:nowrap}
+.mq-track{display:inline-flex;animation:mq 24s linear infinite}
+.mq-item{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.2em;color:var(--rdr-red);padding:0 1.75rem;display:inline-flex;align-items:center;gap:1.75rem}
+.mq-d{width:6px;height:6px;border-radius:50%;background:var(--rdr-gold);flex-shrink:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{border-bottom:2px solid var(--ink);background:transparent;position:relative;z-index:10}
+.sec-in{max-width:1240px;margin:0 auto;padding:6rem 2.5rem}
+.sec-hd{
+  display:inline-flex;
+  align-items:center;
+  gap:1.5rem;
+  margin-bottom:4rem;
+  background:var(--rdr-red);
+  padding:0.75rem 2rem;
+  border:2px solid #ffffff;
+  outline:1px solid var(--rdr-red);
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.9);
+  position:relative;
+}
+.rdr-divider {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:3.5rem 0;
+  width:100%;
+}
+.rdr-divider::before, .rdr-divider::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right, transparent, rgba(229,27,36,0.35) 50%, transparent);
+}
+.rdr-divider::after {
+  background:linear-gradient(to left, transparent, rgba(229,27,36,0.35) 50%, transparent);
+}
+.rdr-diamond {
+  width:8px;
+  height:8px;
+  background:var(--rdr-gold);
+  transform:rotate(45deg);
+  margin:0 1rem;
+  box-shadow:0 0 4px var(--rdr-gold);
+}
+.sec-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;color:#ffffff;text-shadow: 2px 2px 0px rgba(0,0,0,0.4);flex-shrink:0}
+.sec-title{font-family:'Rye',serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1;letter-spacing:.04em;color:#ffffff;text-shadow: 2px 2px 0px rgba(0,0,0,0.4);text-transform:uppercase}
+
+/* PROJECT ROWS */
+.proj-row{border:1px solid #292825;border-bottom:none;position:relative;overflow:hidden;background:#181715;transition:background .2s}
+.proj-row:last-child{border-bottom:1px solid #292825}
+.proj-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rdr-red);transform:scaleY(0);transform-origin:top;transition:transform .3s cubic-bezier(.7,0,.3,1);z-index:2}
+.proj-row:hover::before{transform:scaleY(1)}
+.proj-row:hover{background:#1e1d1b}
+
+.proj-top{display:grid;grid-template-columns:2fr 1fr;position:relative;z-index:1}
+.proj-main{padding:2.5rem;border-right:1px solid #292825}
+.proj-side{padding:1.75rem;display:flex;flex-direction:column;justify-content:space-between}
+
+.proj-idx{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:var(--rdr-red);margin-bottom:.5rem}
+.ptag{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border:1px solid currentColor;border-radius:2px;margin-right:6px;margin-bottom:.9rem}
+.t-uav{color:var(--rdr-gold)}
+.t-llm{color:var(--rdr-red)}
+.t-mm{color:var(--rdr-gold)}
+.t-aw{background:var(--ink);color:var(--rdr-red);border-color:var(--rdr-red)}
+.t-rl{color:#c5a059}
+
+.proj-name{font-family:'Rye',serif;font-weight:400;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.22;margin-bottom:.9rem;color:#ffffff}
+.proj-desc{font-family:'Arbutus Slab',serif;font-size:13px;color:var(--muted);line-height:1.78;max-width:520px;margin-bottom:1.25rem;transition:color .2s}
+.proj-row:hover .proj-desc{color:#ffffff}
+.stack-row{display:flex;flex-wrap:wrap;gap:5px}
+.sp{font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 9px;background:#242320;border:1px dashed #42403b;border-radius:2px;color:var(--rdr-gold);transition:all .2s}
+.proj-row:hover .sp{background:#302e29;border-color:var(--rdr-red);color:#ffffff}
+
+/* DEMO PANEL */
+.demo-panel{position:relative;z-index:1;border-top:1px solid #292825;padding:1.8rem 2.5rem 2.2rem;background:#141311;transition:background .2s}
+.proj-row:hover .demo-panel{background:#1a1917}
+
+.demo-panel-inner{display:grid;gap:1.5rem}
+.demo-panel-inner.cols2{grid-template-columns:1fr 1fr}
+.demo-panel-inner.cols3{grid-template-columns:1fr 1fr 1fr}
+.demo-panel-inner.cols1{grid-template-columns:1fr}
+
+.demo-live-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rdr-red);margin-bottom:1rem}
+.demo-live-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--rdr-red);animation:blink 1.8s infinite}
+
+.demo-module{background:#1e1d1b;border:4px double #33322e;border-radius:3px;padding:1.2rem 1.4rem}
+.proj-row:hover .demo-module{background:#23221f}
+
+.demo-module-title{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--rdr-red);margin-bottom:.9rem;display:flex;align-items:center;gap:7px}
+.demo-module-title::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--rdr-red);flex-shrink:0}
+
+.dsel,.dfield{width:100%;font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;background:#141311;border:1px solid #42403b;border-radius:2px;padding:8px 10px;color:#ffffff;margin-bottom:7px;outline:none;appearance:none;cursor:none;transition:border-color .2s}
+.dsel:focus,.dfield:focus{border-color:var(--rdr-red)}
+.dsel:last-of-type,.dfield:last-of-type{margin-bottom:0}
+.dta{width:100%;font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;background:#141311;border:1px solid #42403b;border-radius:2px;padding:8px 10px;color:#ffffff;margin-bottom:7px;outline:none;resize:vertical;min-height:65px;cursor:none;transition:border-color .2s}
+.dta:focus{border-color:var(--rdr-red)}
+
+.drb{width:100%;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:10px;background:var(--rdr-red);color:#ffffff;border:none;border-radius:2px;cursor:none;transition:all .2s;margin-top:7px;box-shadow: 3px 3px 0px rgba(0,0,0,0.5)}
+.drb:hover{background:#ffffff;color:#000000;box-shadow: 3px 3px 0px var(--rdr-red)}
+.drb:disabled{opacity:.4;cursor:not-allowed}
+
+.dspin{display:none;align-items:center;gap:8px;font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rdr-gold);margin-top:8px}
+.dspin.on{display:flex}
+.spinner{width:11px;height:11px;border:1.5px solid rgba(229,27,36,.2);border-top-color:var(--rdr-red);border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.dsel:hover,.dfield:hover,.dta:hover{border-color:var(--rdr-red)}
+.dres{
+  margin-top:12px;
+  font-family:'Courier Prime',monospace;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--parchment-ink);
+  background:var(--parchment);
+  border:3px double var(--parchment-ink);
+  border-radius:2px;
+  padding:24px 18px 18px;
+  white-space:pre-wrap;
+  display:none;
+  position:relative;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.15);
+  background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.dres::before{
+  content:'★ PACIFIC TELEGRAPH CO. · RECEIVED WIRE ★';
+  display:block;
+  font-size:9px;
+  letter-spacing:0.1em;
+  text-align:center;
+  margin-bottom:12px;
+  border-bottom:1px dashed var(--parchment-ink);
+  padding-bottom:6px;
+  color:var(--rdr-red);
+}
+.dres.on{display:block}
+
+/* HIGHLIGHT BOX in side panel */
+.proj-highlights{display:flex;flex-direction:column;gap:8px;margin-top:.5rem}
+.highlight-item{font-size:12px;color:var(--muted);line-height:1.6;padding-left:1rem;position:relative}
+.highlight-item::before{content:'→';position:absolute;left:0;color:var(--red);font-size:10px;top:2px}
+
+/* SKILLS */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-big{font-family:'Arbutus Slab',serif;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.55;margin-bottom:2rem;color:#ffffff}
+.about-big em{font-style:italic;color:var(--rdr-red);font-weight:bold}
+.skill-blocks{display:flex;flex-direction:column}
+.skb{border:1px solid var(--border);border-bottom:none;padding:1.1rem 1.4rem;transition:all .2s;background:#181715}
+.skb:last-child{border-bottom:1px solid var(--border)}
+.skb:hover{background:var(--rdr-red)}
+.skb-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;transition:color .2s}
+.skb:hover .skb-lbl{color:#ffffff}
+.sch{display:flex;flex-wrap:wrap;gap:5px}
+.sc{font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 9px;background:#242320;border:1px dashed #42403b;border-radius:2px;color:#ffffff;transition:all .2s}
+.skb:hover .sc{background:#ffffff;border-color:#ffffff;color:#000000}
+.sc.h{background:#000000;color:var(--rdr-red);border:1px solid var(--rdr-red)}
+.skb:hover .sc.h{background:#000000;color:#ffffff;border-color:#ffffff}
+
+/* EXPERIENCE */
+.exp-timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(to bottom, var(--rdr-gold), var(--rdr-gold) 8px, transparent 8px, transparent 16px);
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.exp-timeline:hover::before {
+  opacity: 0.6;
+}
+.exp-node {
+  position: relative;
+  padding-left: 80px;
+  margin-bottom: 3.5rem;
+}
+.exp-node:last-child {
+  margin-bottom: 0;
+}
+.exp-marker {
+  position: absolute;
+  left: 21px;
+  top: 24px;
+  width: 22px;
+  height: 22px;
+  background: var(--paper2);
+  border: 2px solid var(--rdr-gold);
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(197,160,89,0.2);
+}
+.exp-node:hover .exp-marker {
+  border-color: var(--rdr-red);
+  background: var(--rdr-red);
+  box-shadow: 0 0 15px rgba(229,27,36,0.6);
+  transform: rotate(225deg) scale(1.15);
+}
+.exp-marker::after {
+  content: '★';
+  font-size: 10px;
+  color: var(--rdr-gold);
+  transform: rotate(-45deg);
+  transition: color 0.3s;
+}
+.exp-node:hover .exp-marker::after {
+  color: #ffffff;
+}
+.exp-card {
+  background: #181715;
+  border: 4px double #33322e;
+  border-radius: 3px;
+  padding: 2.2rem;
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.6);
+  position: relative;
+  transition: all 0.25s ease-out;
+  overflow: hidden;
+}
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 6px;
+  background: var(--rdr-red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(.7,0,.3,1);
+}
+.exp-card:hover::before {
+  transform: scaleY(1);
+}
+.exp-card:hover {
+  background: #1e1d1b;
+  border-color: var(--rdr-red);
+  transform: translateY(-4px);
+  box-shadow: 12px 12px 0px rgba(0,0,0,0.8);
+}
+.exp-header-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px dashed rgba(229,27,36,0.2);
+  padding-bottom: 1rem;
+}
+.exp-title {
+  font-family:'Rye',serif;
+  font-size:1.4rem;
+  font-weight:400;
+  margin-bottom:5px;
+  color:#ffffff;
+  transition:color 0.2s;
+}
+.exp-card:hover .exp-title {
+  color:var(--rdr-red);
+}
+.exp-co {
+  font-family:'Courier Prime',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--rdr-gold);
+}
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.exp-period {
+  font-family:'Courier Prime',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.exp-badge {
+  display:inline-block;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:var(--rdr-red);
+  color:#ffffff;
+  padding:4px 10px;
+  border-radius:2px;
+  border:1px solid #000;
+  box-shadow:3px 3px 0px rgba(0,0,0,0.5);
+  text-align:center;
+}
+.exp-ul {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.exp-ul li {
+  font-size:13px;
+  color:var(--muted);
+  padding-left:1.2rem;
+  position:relative;
+  line-height:1.65;
+  transition:color 0.2s;
+}
+.exp-card:hover .exp-ul li {
+  color:#ffffff;
+}
+.exp-ul li::before {
+  content:'→';
+  position:absolute;
+  left:0;
+  color:var(--rdr-red);
+  font-size:10px;
+  top:3px;
+}
+@media(max-width:768px){
+  .exp-timeline::before {
+    left: 20px;
+  }
+  .exp-node {
+    padding-left: 55px;
+  }
+  .exp-marker {
+    left: 11px;
+  }
+  .exp-meta {
+    align-items: flex-start;
+  }
+}
+
+/* BOTTOM GRID */
+.bot-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--border);background:transparent;position:relative;z-index:10}
+.bot-l{padding:5rem 2.5rem;border-right:1px solid var(--border)}
+.bot-r{padding:5rem 2.5rem}
+.cert-list{display:flex;flex-direction:column;gap:2px}
+.cert-item{display:flex;align-items:flex-start;gap:1.25rem;padding:1.2rem 1rem;border-bottom:1px dashed rgba(229,27,36,0.2);transition:all .25s;border-radius:2px;position:relative}
+.cert-item:last-child{border-bottom:none}
+.cert-item:hover{transform:translateX(8px);background:#1a1917;border-bottom-color:rgba(229,27,36,0.5)}
+.cert-ico{width:46px;height:46px;border:1px solid rgba(197,160,89,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;background:var(--paper2);transition:all .25s;box-shadow:3px 3px 0 rgba(0,0,0,0.4)}
+.cert-item:hover .cert-ico{background:var(--rdr-red);border-color:var(--rdr-red);box-shadow:3px 3px 0 rgba(229,27,36,0.3);transform:scale(1.08)}
+.cert-body{flex:1}
+.cert-n{font-family:'Arbutus Slab',serif;font-size:14px;font-weight:700;color:#ffffff;margin-bottom:3px;transition:color .2s;line-height:1.3}
+.cert-item:hover .cert-n{color:var(--rdr-gold)}
+.cert-o{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cert-tag{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:.1em;padding:2px 7px;border-radius:1px;margin-right:4px}
+.cert-tag.award{background:rgba(197,160,89,0.15);color:var(--rdr-gold);border:1px solid rgba(197,160,89,0.35)}
+.cert-tag.cert{background:rgba(229,27,36,0.1);color:var(--rdr-red);border:1px solid rgba(229,27,36,0.3)}
+.cert-tag.forensics{background:rgba(100,80,200,0.12);color:#a598e8;border:1px solid rgba(100,80,200,0.3)}
+.contact-links{display:flex;flex-direction:column;gap:2px}
+.cl{display:flex;align-items:center;justify-content:space-between;padding:1rem 1rem;border-bottom:1px dashed rgba(229,27,36,0.2);text-decoration:none;transition:all .25s;border-radius:2px}
+.cl:last-child{border-bottom:none}
+.cl:hover{padding-left:1.5rem;background:#1a1917}
+.cl-left{display:flex;align-items:center;gap:1rem}
+.cl-icon{width:36px;height:36px;border:1px solid rgba(229,27,36,0.25);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:15px;background:#181715;flex-shrink:0;transition:all .25s}
+.cl:hover .cl-icon{background:var(--rdr-red);border-color:var(--rdr-red)}
+.cl-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cl-val{font-family:'Arbutus Slab',serif;font-size:13px;font-weight:700;color:#ffffff;transition:color .2s}
+.cl:hover .cl-val{color:var(--rdr-red)}
+.cl-arr{font-size:16px;color:var(--muted);transition:transform .2s,color .2s}
+.cl:hover .cl-arr{transform:translate(4px,-4px);color:var(--rdr-red)}
+
+footer{background:#0c0c0c;border-top:2px solid var(--rdr-red);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.ft-name{font-family:'Rye',serif;font-size:1.2rem;letter-spacing:.05em;color:#ffffff}
+.ft-note{font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--ink)}
+
+@media(max-width:900px){
+  .proj-top{grid-template-columns:1fr}
+  .proj-side{display:none}
+  .demo-panel-inner.cols2,.demo-panel-inner.cols3{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .hero-grid,.about-grid,.bot-grid{grid-template-columns:1fr}
+  .hero-right{padding:1.5rem;margin-top:2rem}
+  .exp-row{grid-template-columns:1fr}
+  .exp-l{border-right:none;border-bottom:1px solid var(--border)}
+  .bot-l{border-right:none;border-bottom:1px solid var(--border)}
+}
+/* EMBERS BACKGROUND ANIMATION */
+#embers-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.ember{position:absolute;border-radius:50%;opacity:0.3;filter:blur(1.5px);will-change:transform;pointer-events:none}
+
+/* RDR2 RUNNING HORSE */
+.rdr-horse-container {
+  position:fixed;
+  bottom:15%;
+  left:-240px;
+  width:240px;
+  height:168px;
+  z-index:15;
+  pointer-events:none;
+  opacity:0.25;
+  transition:left 0.15s ease-out;
+  will-change:left, transform;
+}
+.rdr-horse-img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:invert(18%) sepia(93%) saturate(5796%) hue-rotate(352deg) brightness(91%) contrast(97%);
+  will-change:transform;
+}
+
+/* BOUNTY BOARD */
+.bounty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+.bounty-card {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border: 6px double var(--parchment-ink);
+  border-radius: 3px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+  transition: all 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bounty-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 15px 15px 0px rgba(229,27,36,0.3);
+  border-color: var(--rdr-red);
+}
+.bounty-stamp {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px dashed var(--rdr-red);
+  color: var(--rdr-red);
+  padding: 2px 8px;
+  transform: rotate(6deg);
+  letter-spacing: 0.05em;
+}
+.bounty-card:hover .bounty-stamp {
+  border-style: solid;
+  background: var(--rdr-red);
+  color: #ffffff;
+}
+.bounty-header {
+  font-family: 'Rye', serif;
+  font-size: 1.1rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.bounty-name {
+  font-family: 'Rye', serif;
+  font-size: 1.5rem;
+  color: var(--parchment-ink);
+  line-height: 1.2;
+  border-bottom: 2px solid var(--parchment-ink);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.bounty-card:hover .bounty-name {
+  border-color: var(--rdr-red);
+  color: var(--rdr-red);
+}
+.bounty-desc {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  flex-grow: 1;
+}
+.bounty-reward {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: var(--rdr-red);
+  margin-bottom: 1.25rem;
+  background: rgba(229,27,36,0.06);
+  padding: 6px;
+  border: 1px dashed rgba(229,27,36,0.3);
+}
+.bounty-targets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 1.75rem;
+}
+.bounty-targets span {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  background: rgba(26, 25, 23, 0.08);
+  border: 1px solid rgba(26, 25, 23, 0.2);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">KS</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#exp">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-hud">
+      <div class="hud-item"><span class="hud-label">LOC:</span> <span class="hud-value">BENGALURU</span></div>
+      <div class="hud-item"><span class="hud-label">BOUNTY:</span> <span class="hud-value">$5,000</span></div>
+      <div class="hud-honor" title="Kevin's Honor Level: Highly Honorable Outlaw Coder">
+        <div class="honor-bar">
+          <span class="honor-marker" style="left: 78%;">🤠</span>
+        </div>
+      </div>
+      <div class="nav-avail"><div class="nav-dot"></div>OPEN TO ROLES</div>
+    </div>
+  </div>
+</nav>
+
+<!-- SECTION 0a: Photo + Name -->
+<section class="hero-photo" id="hero">
+  <div class="hero-watermark" id="hwm">KEVIN</div>
+  <div class="hero-photo-bg"></div>
+
+  <div class="hero-photo-content">
+    <div class="hero-tag"><span class="hero-tag-dot"></span>Available · Graduating April 2027 · Bengaluru, India</div>
+    <h1 class="name">Kevin<br><em>Sebastian</em></h1>
+    <p style="font-family:'Courier Prime',monospace;font-size:14px;color:rgba(255,255,255,0.5);margin-top:1.2rem;letter-spacing:.05em">AI / ML Engineer &nbsp;·&nbsp; Computer Vision &nbsp;·&nbsp; LLMs</p>
+    <div style="margin-top:2.5rem;display:flex;gap:14px">
+      <a href="#wanted" class="btn-p-dark">Who Am I ↓</a>
+      <a href="mailto:kevv282252@gmail.com" class="btn-o-dark">Hire Me →</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- SECTION 0b: Wanted Poster — horizontal card -->
+<section class="hero-wanted" id="wanted">
+  <div class="wanted-h-card">
+
+    <!-- Left: photo -->
+    <img src="outlaw_sketch.png" alt="Kevin Sebastian" class="wanted-h-img">
+
+    <!-- Right: content -->
+    <div class="wanted-h-body">
+      <div>
+        <div class="wanted-title">WANTED</div>
+        <div class="wanted-subtitle">AI / ML ENGINEER · BENGALURU, INDIA · OPEN TO HIRE</div>
+
+        <div class="wanted-crimes" style="margin-top:1rem">
+          <div class="crime-header">KEVIN SEBASTIAN — IN HIS OWN WORDS:</div>
+          <p class="crime-desc" style="margin-bottom:7px">
+            Hi, I'm <strong>Kevin</strong> — a final-year <strong>B.Tech Electronics &amp; Computer Science</strong> student at <strong>Christ University, Bengaluru</strong>, graduating April 2027. I genuinely love building AI that solves real problems, not just runs on benchmark datasets.
+          </p>
+          <p class="crime-desc" style="margin-bottom:7px">
+            My focus is <strong>Computer Vision, LLMs, and end-to-end ML deployment</strong> — from raw data to a containerised API. My Multi-UAV system won the <strong>🏆 Best Project Award 2025</strong>.
+          </p>
+          <p class="crime-desc">
+            Interned at <strong>Vaisesika Consulting</strong> (AI/ML) and <strong>NLC India Ltd</strong> (Data Analytics). Certified: <strong>AWS Cloud &amp; Oracle OCI</strong>. Actively looking for my next role.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-stats" style="margin-top:1.5rem">
+          <div><div class="stat-val">5</div><div class="stat-lbl">Projects Shipped</div></div>
+          <div><div class="stat-val">2</div><div class="stat-lbl">Internships</div></div>
+          <div><div class="stat-val">3</div><div class="stat-lbl">Certifications</div></div>
+        </div>
+        <div class="cta-row" style="margin-top:1.25rem;justify-content:flex-start">
+          <a href="#work" class="btn-p">See My Work ↓</a>
+          <a href="mailto:kevv282252@gmail.com" class="btn-o">Hire Me →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-item"><span class="mq-d"></span>Digital Twin</span><span class="mq-item"><span class="mq-d"></span>Multi-UAV Swarms</span><span class="mq-item"><span class="mq-d"></span>DeepLabV3+</span><span class="mq-item"><span class="mq-d"></span>Grad-CAM XAI</span><span class="mq-item"><span class="mq-d"></span>Q-Learning RL</span><span class="mq-item"><span class="mq-d"></span>Fisher-Kolmogorov PDE</span><span class="mq-item"><span class="mq-d"></span>YOLOv8</span><span class="mq-item"><span class="mq-d"></span>LLaVA</span><span class="mq-item"><span class="mq-d"></span>LangChain</span><span class="mq-item"><span class="mq-d"></span>PyTorch</span><span class="mq-item"><span class="mq-d"></span>ONNX</span><span class="mq-item"><span class="mq-d"></span>Docker</span><span class="mq-item"><span class="mq-d"></span>FastAPI</span><span class="mq-item"><span class="mq-d"></span>AWS · OCI Certified</span><span class="mq-item"><span class="mq-d"></span>Best Project 2025 🏆</span><span class="mq-item"><span class="mq-d"></span>Digital Twin</span><span class="mq-item"><span class="mq-d"></span>Multi-UAV Swarms</span><span class="mq-item"><span class="mq-d"></span>DeepLabV3+</span><span class="mq-item"><span class="mq-d"></span>Grad-CAM XAI</span><span class="mq-item"><span class="mq-d"></span>Q-Learning RL</span><span class="mq-item"><span class="mq-d"></span>Fisher-Kolmogorov PDE</span><span class="mq-item"><span class="mq-d"></span>YOLOv8</span><span class="mq-item"><span class="mq-d"></span>LLaVA</span><span class="mq-item"><span class="mq-d"></span>LangChain</span><span class="mq-item"><span class="mq-d"></span>PyTorch</span><span class="mq-item"><span class="mq-d"></span>ONNX</span><span class="mq-item"><span class="mq-d"></span>Docker</span><span class="mq-item"><span class="mq-d"></span>FastAPI</span><span class="mq-item"><span class="mq-d"></span>AWS · OCI Certified</span><span class="mq-item"><span class="mq-d"></span>Best Project 2025 🏆</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ WORK ═══════════════════════════════ -->
+<section class="sec" id="work">
+  <div class="sec-in">
+    <div class="sec-hd rv"><div class="sec-num">01</div><h2 class="sec-title">Selected Work<br>& Live Demos</h2></div>
+
+    <!-- ─── PROJECT 1: UAV DIGITAL TWIN ─── -->
+    <div class="proj-row rv">
+      <div class="proj-top">
+        <div class="proj-main">
+          <div class="proj-idx">01</div>
+          <div>
+            <span class="ptag t-uav">Multi-UAV Swarms</span>
+            <span class="ptag t-rl">Reinforcement Learning</span>
+            <span class="ptag t-uav">Digital Twin</span>
+            <span class="ptag t-aw">🏆 Best Project · Christ Univ</span>
+          </div>
+          <h3 class="proj-name">Predictive Digital Twin Framework for Multi-UAV Swarm Precision Agriculture</h3>
+          <p class="proj-desc">An enterprise-ready research platform that ingests 4-band multispectral aerial imagery (Green, Red, Red Edge, NIR) for real-time vegetative indexing, pixel-level DeepLabV3+ semantic crop stress segmentation with Grad-CAM explainability, Fisher-Kolmogorov PDE disease spread forecasting, RL-based Variable-Rate Application optimization, and GPU-accelerated particle physics for drone spray drift — streamed to a WebGL 3D dashboard.</p>
+          <div class="stack-row">
+            <span class="sp">PyTorch</span><span class="sp">DeepLabV3+</span><span class="sp">EfficientNet-B0</span><span class="sp">Grad-CAM XAI</span><span class="sp">Q-Learning RL</span><span class="sp">GNN</span><span class="sp">Fisher-Kolmogorov PDE</span><span class="sp">Streamlit</span><span class="sp">NumPy</span><span class="sp">Rasterio</span><span class="sp">Folium</span><span class="sp">ONNX</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-highlights">
+            <div class="highlight-item">NDVI / NDRE / SAVI / EVI / NDWI spectral indexing via vectorized NumPy+Rasterio</div>
+            <div class="highlight-item">Anisotropic disease spread via Fisher-Kolmogorov PDE + directed GNN</div>
+            <div class="highlight-item">MDP Q-learning + Monte Carlo CVaR for variable-rate prescription</div>
+            <div class="highlight-item">GPU particle engine for real-time spray drift kinematics (PyTorch tensors)</div>
+            <div class="highlight-item">Multi-UAV potential-field swarm collision avoidance with 6m safety radius</div>
+            <div class="highlight-item">GDD-based yield forecasting with heat sterility penalty at 38°C threshold</div>
+          </div>
+          <a href="https://github.com/Kev-seb/Predictive-Digital-Twin-Framework-for-Multi-UAV-Swarm-Precision-Agriculture" target="_blank" class="btn-p" style="font-size:11px;margin-top:1.25rem;text-align:center">GitHub repo ↗</a>
+        </div>
+      </div>
+
+      <!-- DEMO PANEL — 3 modules -->
+      <div class="demo-panel">
+        <div class="demo-live-badge">4 live AI demos — interact with the system</div>
+        <div class="demo-panel-inner cols3" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:12px">
+
+          <!-- Module A: Spectral Index Analyser -->
+          <div class="demo-module">
+            <div class="demo-module-title">Spectral Index Analyser</div>
+            <select class="dsel" id="p1-crop">
+              <option>Paddy (Oryza sativa)</option>
+              <option>Wheat (Triticum aestivum)</option>
+              <option>Sugarcane</option>
+              <option>Cotton</option>
+            </select>
+            <select class="dsel" id="p1-ndvi">
+              <option value="0.72">NDVI 0.72 — Dense canopy</option>
+              <option value="0.48">NDVI 0.48 — Moderate stress</option>
+              <option value="0.24">NDVI 0.24 — Severe stress</option>
+              <option value="0.61">NDVI 0.61 — Healthy</option>
+            </select>
+            <select class="dsel" id="p1-ndre">
+              <option value="0.38">NDRE 0.38 — Normal N</option>
+              <option value="0.18">NDRE 0.18 — N deficiency</option>
+              <option value="0.55">NDRE 0.55 — High chlorophyll</option>
+            </select>
+            <button class="drb" id="p1a-btn" onclick="runP1A()">Analyse spectral indices →</button>
+            <div class="dspin" id="p1a-spin"><div class="spinner"></div>Computing indices...</div>
+            <div class="dres" id="p1a-res"></div>
+          </div>
+
+          <!-- Module B: Disease Spread Forecaster -->
+          <div class="demo-module">
+            <div class="demo-module-title">Disease Spread Forecast (PDE)</div>
+            <select class="dsel" id="p1-disease">
+              <option>Pyricularia oryzae (Blast)</option>
+              <option>Bacterial Leaf Blight (BLB)</option>
+              <option>Brown Spot</option>
+              <option>Sheath Blight</option>
+            </select>
+            <select class="dsel" id="p1-weather">
+              <option value="humid, 85% RH, 26°C, NE wind 12kmh">Humid · 85% RH · 26°C · NE wind</option>
+              <option value="dry, 45% RH, 34°C, calm">Dry · 45% RH · 34°C · Calm</option>
+              <option value="post-rain, 95% RH, 22°C, SW wind 8kmh">Post-rain · 95% RH · 22°C</option>
+            </select>
+            <input class="dfield" id="p1-zones" type="text" placeholder="Affected zones (e.g. 3 of 12)">
+            <button class="drb" id="p1b-btn" onclick="runP1B()">Forecast spread →</button>
+            <div class="dspin" id="p1b-spin"><div class="spinner"></div>Running PDE simulation...</div>
+            <div class="dres" id="p1b-res"></div>
+          </div>
+
+          <!-- Module C: RL Prescription Optimizer -->
+          <div class="demo-module">
+            <div class="demo-module-title">RL Variable-Rate Prescription</div>
+            <select class="dsel" id="p1-stress">
+              <option>High stress (3 zones)</option>
+              <option>Moderate stress (5 zones)</option>
+              <option>Low stress (8 zones)</option>
+              <option>Critical — mixed severity</option>
+            </select>
+            <select class="dsel" id="p1-resource">
+              <option value="250L fungicide, 80kg fertilizer, 3 UAVs">250L fungicide · 80kg fertilizer · 3 UAVs</option>
+              <option value="150L fungicide, 50kg fertilizer, 2 UAVs">150L · 50kg · 2 UAVs (constrained)</option>
+              <option value="400L fungicide, 120kg fertilizer, 5 UAVs">400L · 120kg · 5 UAVs (full fleet)</option>
+            </select>
+            <button class="drb" id="p1c-btn" onclick="runP1C()">Optimize prescription →</button>
+            <div class="dspin" id="p1c-spin"><div class="spinner"></div>Running Q-learning MDP...</div>
+            <div class="dres" id="p1c-res"></div>
+          </div>
+
+          <!-- Module D: Yield Forecast -->
+          <div class="demo-module">
+            <div class="demo-module-title">Yield & GDD Forecast</div>
+            <select class="dsel" id="p1-growth">
+              <option>Tillering stage (28 GDD)</option>
+              <option>Panicle initiation (45 GDD)</option>
+              <option>Flowering / Anthesis (62 GDD)</option>
+              <option>Grain filling (80 GDD)</option>
+            </select>
+            <select class="dsel" id="p1-heat">
+              <option value="0">No heat stress days</option>
+              <option value="3">3 days above 38°C</option>
+              <option value="7">7 days above 38°C</option>
+              <option value="12">12 days above 38°C</option>
+            </select>
+            <button class="drb" id="p1d-btn" onclick="runP1D()">Forecast yield →</button>
+            <div class="dspin" id="p1d-spin"><div class="spinner"></div>Running LUE model...</div>
+            <div class="dres" id="p1d-res"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROJECT 2: AI KITCHEN ─── -->
+    <div class="proj-row rv">
+      <div class="proj-top">
+        <div class="proj-main">
+          <div class="proj-idx">02</div>
+          <div><span class="ptag t-llm">LLM + Vision</span><span class="ptag t-uav">RAG Pipeline</span></div>
+          <h3 class="proj-name">AI Kitchen Assistant</h3>
+          <p class="proj-desc">Real-time YOLOv8 object detection on live camera frames feeds a prompt-engineered Groq LLM call for context-aware recipe generation — a detect → retrieve context → generate RAG-style pipeline. Flask REST microservice backend, React Native Expo frontend, fully dockerized, running end-to-end on a phone with real-time inference. Tuned confidence thresholds and NMS settings until false positives stayed low across 20+ ingredient classes.</p>
+          <div class="stack-row">
+            <span class="sp">YOLOv8</span><span class="sp">Groq LLM API</span><span class="sp">Flask</span><span class="sp">React Native (Expo)</span><span class="sp">Docker</span><span class="sp">Prompt Engineering</span><span class="sp">REST API</span><span class="sp">OpenCV</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-highlights">
+            <div class="highlight-item">YOLOv8 confidence + NMS tuned for 20+ ingredient classes</div>
+            <div class="highlight-item">Detect → retrieve → generate: RAG-style multimodal pipeline</div>
+            <div class="highlight-item">Flask microservice + React Native frontend, fully dockerized</div>
+            <div class="highlight-item">Real-time inference running end-to-end on a mobile phone</div>
+          </div>
+          <a href="https://github.com/Kev-seb/AI-Kitchen-Assistant" target="_blank" class="btn-p" style="font-size:11px;margin-top:1.25rem;text-align:center">GitHub repo ↗</a>
+        </div>
+      </div>
+
+      <!-- KITCHEN DEMO PANEL — 2 modules -->
+      <div class="demo-panel">
+        <div class="demo-live-badge">2 live demo modules</div>
+        <div class="demo-panel-inner cols2">
+
+          <!-- Module A: Recipe Generator -->
+          <div class="demo-module">
+            <div class="demo-module-title">Recipe Generator (YOLOv8 → LLM)</div>
+            <input class="dfield" id="k-ing" type="text" placeholder="Detected ingredients, e.g. paneer, tomato, onion, ginger, garlic">
+            <select class="dsel" id="k-diet">
+              <option>Any (no restriction)</option>
+              <option>Vegetarian</option>
+              <option>Vegan</option>
+              <option>High-protein</option>
+              <option>Low-carb</option>
+            </select>
+            <select class="dsel" id="k-time">
+              <option>Quick (under 20 min)</option>
+              <option>Standard (20–45 min)</option>
+              <option>Elaborate (45+ min)</option>
+            </select>
+            <button class="drb" id="ka-btn" onclick="runKitchenA()">Generate recipe →</button>
+            <div class="dspin" id="ka-spin"><div class="spinner"></div>Generating recipe...</div>
+            <div class="dres" id="ka-res"></div>
+          </div>
+
+          <!-- Module B: Object Detection Confidence Audit -->
+          <div class="demo-module">
+            <div class="demo-module-title">YOLOv8 Detection Audit Simulator</div>
+            <textarea class="dta" id="k-scene" placeholder="Describe a kitchen scene, e.g. 'cluttered counter with eggs, half-cut onion, oil bottle, green chilies, curry leaves, and tomatoes in dim light'"></textarea>
+            <select class="dsel" id="k-conf">
+              <option value="0.45">Confidence threshold: 0.45 (standard)</option>
+              <option value="0.60">Confidence threshold: 0.60 (strict)</option>
+              <option value="0.30">Confidence threshold: 0.30 (permissive)</option>
+            </select>
+            <button class="drb" id="kb-btn" onclick="runKitchenB()">Simulate detection →</button>
+            <div class="dspin" id="kb-spin"><div class="spinner"></div>Running detection simulation...</div>
+            <div class="dres" id="kb-res"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROJECT 3: SLMVT ─── -->
+    <div class="proj-row rv">
+      <div class="proj-top">
+        <div class="proj-main">
+          <div class="proj-idx">03</div>
+          <div><span class="ptag t-mm">Multimodal AI</span><span class="ptag t-mm">Vision-Language</span></div>
+          <h3 class="proj-name">SLMVT — Self-Learning Multimodal Vision Tutor</h3>
+          <p class="proj-desc">A student uploads a diagram or circuit schematic and gets an explanation without labelling the subject first. LLaVA (vision-language transformer) handles visual reasoning via attention-based embeddings; EasyOCR reads text embedded in the image. Combining both signals gave better semantic search across image content than either alone. Deployed as Flask web app with inference latency optimised to feel interactive.</p>
+          <div class="stack-row">
+            <span class="sp">LLaVA</span><span class="sp">Hugging Face Transformers</span><span class="sp">EasyOCR</span><span class="sp">PyTorch</span><span class="sp">OpenCV</span><span class="sp">Flask</span><span class="sp">Embeddings</span><span class="sp">Semantic Search</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-highlights">
+            <div class="highlight-item">Zero-label diagram understanding — LLaVA identifies subject automatically</div>
+            <div class="highlight-item">EasyOCR extracts embedded text; fused with visual embeddings for richer context</div>
+            <div class="highlight-item">Inference latency optimised for interactive feel in production Flask app</div>
+            <div class="highlight-item">Prompt engineering controls explanation style and depth of output</div>
+          </div>
+          <a href="https://github.com/Kev-seb/Computer-Vision-Self-Learning-Multimodal-Vision-Tutor" target="_blank" class="btn-p" style="font-size:11px;margin-top:1.25rem;text-align:center">GitHub repo ↗</a>
+        </div>
+      </div>
+
+      <!-- SLMVT DEMO PANEL — 2 modules -->
+      <div class="demo-panel">
+        <div class="demo-live-badge">2 live demo modules</div>
+        <div class="demo-panel-inner cols2">
+
+          <!-- Module A: Diagram Explainer -->
+          <div class="demo-module">
+            <div class="demo-module-title">Diagram Explainer (LLaVA + OCR)</div>
+            <textarea class="dta" id="s-diag" placeholder="Describe a diagram, e.g. 'U-Net encoder-decoder with skip connections', 'RC low-pass filter circuit', 'transformer attention mechanism block diagram'"></textarea>
+            <select class="dsel" id="s-level">
+              <option>Undergraduate student</option>
+              <option>High school student</option>
+              <option>Postgraduate / researcher</option>
+              <option>Industry professional</option>
+            </select>
+            <select class="dsel" id="s-depth">
+              <option>Overview (conceptual)</option>
+              <option>Deep dive (mathematical)</option>
+              <option>Applications-focused</option>
+            </select>
+            <button class="drb" id="sa-btn" onclick="runSLMVTA()">Explain diagram →</button>
+            <div class="dspin" id="sa-spin"><div class="spinner"></div>Processing with LLaVA...</div>
+            <div class="dres" id="sa-res"></div>
+          </div>
+
+          <!-- Module B: OCR + Semantic Search Sim -->
+          <div class="demo-module">
+            <div class="demo-module-title">Embedded Text → Semantic Query</div>
+            <input class="dfield" id="s-ocr" type="text" placeholder="Text extracted by EasyOCR, e.g. 'Vin, R=10kΩ, C=100nF, Vout, GND'">
+            <textarea class="dta" id="s-query" placeholder="Student's question, e.g. 'What frequency does this filter cut off at? Why is this useful in audio?'"></textarea>
+            <button class="drb" id="sb-btn" onclick="runSLMVTB()">Answer from OCR context →</button>
+            <div class="dspin" id="sb-spin"><div class="spinner"></div>Running semantic search...</div>
+            <div class="dres" id="sb-res"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROJECT 04: PADDY DISEASE DETECTOR ─── -->
+    <div class="proj-row rv">
+      <div class="proj-top">
+        <div class="proj-main">
+          <div class="proj-idx">04</div>
+          <div>
+            <span class="ptag t-uav">Deep Learning</span>
+            <span class="ptag t-llm">Computer Vision</span>
+            <span class="ptag t-uav">UAV Imagery</span>
+          </div>
+          <h3 class="proj-name">multispectral-drone-paddy-disease-detector</h3>
+          <p class="proj-desc">AI-powered system for crop classification and paddy disease detection using multi-spectral UAV imagery and deep convolutional classifiers. Features robust diagnostic reporting for diseases like Bacterial Leaf Blight, Blast, and Brown Spot with Grad-CAM localization maps mapping exact disease nodes in coordinates.</p>
+          <div class="stack-row">
+            <span class="sp">Python</span><span class="sp">PyTorch</span><span class="sp">Deep Learning</span><span class="sp">ResNet</span><span class="sp">Grad-CAM</span><span class="sp">Computer Vision</span><span class="sp">UAV Imagery</span><span class="sp">OpenCV</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-highlights">
+            <div class="highlight-item">Deep ConvNets classify paddy diseases with high validation accuracy</div>
+            <div class="highlight-item">Grad-CAM maps isolate disease hotspots and lesion coordinates in crops</div>
+            <div class="highlight-item">Multi-spectral band pre-processing filters non-vegetative soil noise</div>
+            <div class="highlight-item">Batch inference optimized for large-scale drone map stitching</div>
+          </div>
+          <a href="https://github.com/Kev-seb/multispectral-drone-paddy-disease-detector" target="_blank" class="btn-p" style="font-size:11px;margin-top:1.25rem;text-align:center">GitHub repo ↗</a>
+        </div>
+      </div>
+
+      <!-- PADDY DETECTOR DEMO PANEL -->
+      <div class="demo-panel">
+        <div class="demo-live-badge">1 live AI demo module</div>
+        <div class="demo-panel-inner cols1">
+          <div class="demo-module">
+            <div class="demo-module-title">Paddy Disease Diagnoser & Hotspot Locator</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <select class="dsel" id="p4-disease-select">
+                <option value="blight">Bacterial Leaf Blight (BLB)</option>
+                <option value="blast">Pyricularia oryzae (Blast)</option>
+                <option value="brownspot">Brown Spot (Helminthosporium)</option>
+                <option value="healthy">Healthy Crop Area</option>
+              </select>
+              <select class="dsel" id="p4-band-select">
+                <option value="multispectral">Multispectral (NIR + Red Edge + Red)</option>
+                <option value="rgb">Standard RGB Band Imagery</option>
+              </select>
+            </div>
+            <button class="drb" id="p4-btn" onclick="runP4A()">Run Classification & Grad-CAM Localization →</button>
+            <div class="dspin" id="p4-spin"><div class="spinner"></div>Inference running on CNN model...</div>
+            <div class="dres" id="p4-res"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROJECT 05: PETVERSE ─── -->
+    <div class="proj-row rv">
+      <div class="proj-top">
+        <div class="proj-main">
+          <div class="proj-idx">05</div>
+          <div>
+            <span class="ptag t-rl">Game Backend</span>
+            <span class="ptag t-uav">Telegram Bot</span>
+            <span class="ptag t-aw">Database Architecture</span>
+          </div>
+          <h3 class="proj-name">PetVerse — Telegram Virtual Pet Game</h3>
+          <p class="proj-desc">A Telegram-based virtual pet game where users can feed, play, train, and evolve their pets through an interactive reward system. Built with Node.js and MongoDB Atlas, featuring persistent state architecture, secure state-machine evolution trees, and anti-cheat client/server passive timer verification.</p>
+          <div class="stack-row">
+            <span class="sp">Node.js</span><span class="sp">MongoDB Atlas</span><span class="sp">Telegram Bot API</span><span class="sp">JavaScript</span><span class="sp">State Machine</span><span class="sp">Express</span><span class="sp">Async Storage</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-highlights">
+            <div class="highlight-item">Telegram Bot API handles interactive buttons, commands, and menus</div>
+            <div class="highlight-item">MongoDB Atlas serves as a secure, optimized document database for players</div>
+            <div class="highlight-item">Deterministic state-machine handles pet evolution and XP progression</div>
+            <div class="highlight-item">Server-side timer validation prevents local clock tampering cheats</div>
+          </div>
+          <a href="https://github.com/Kev-seb/petverse" target="_blank" class="btn-p" style="font-size:11px;margin-top:1.25rem;text-align:center">GitHub repo ↗</a>
+        </div>
+      </div>
+
+      <!-- PETVERSE DEMO PANEL -->
+      <div class="demo-panel">
+        <div class="demo-live-badge">1 live interactive simulation</div>
+        <div class="demo-panel-inner cols1">
+          <div class="demo-module">
+            <div class="demo-module-title">Telegram Chat Simulator with PetVerse Bot</div>
+            <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:10px">
+              <input class="dfield" id="p5-name" type="text" placeholder="Enter Pet Name (e.g. Bandit, Rocky)">
+              <select class="dsel" id="p5-cmd">
+                <option value="/status">/status (Check Pet Level & Stats)</option>
+                <option value="/feed">/feed (Give pet food, +XP, -Hunger)</option>
+                <option value="/play">/play (Play minigame, +Happiness)</option>
+                <option value="/evolve">/evolve (Attempt pet evolution)</option>
+              </select>
+            </div>
+            <button class="drb" id="p5-btn" onclick="runP5A()">Send command to PetVerse Bot →</button>
+            <div class="dspin" id="p5-spin"><div class="spinner"></div>Communicating with Telegram Bot API...</div>
+            <div class="dres" id="p5-res" style="font-family:'Courier Prime',monospace;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="rdr-divider"><div class="rdr-diamond"></div></div>
+
+  <!-- ═══════════════════════════════ SKILLS ═══════════════════════════════ -->
+<section class="sec" id="skills">
+  <div class="sec-in">
+    <div class="sec-hd rv"><div class="sec-num">02</div><h2 class="sec-title">Skills &<br>Stack</h2></div>
+    <div class="about-grid">
+      <div class="rv">
+        <p class="about-big">I move from a <em>dataset and a problem</em> to a deployed model with an API in front of it. Most of my time goes into PyTorch — debugging why something that worked on validation isn't working in production.</p>
+        <p style="font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:2rem">OCI AI Foundations 2025 · AWS Cloud Foundations 2025 · Christ University Bengaluru · Electronics & CS Engineering · Expected April 2027</p>
+        <div class="cta-row">
+          <a href="https://github.com/Kev-seb" target="_blank" class="btn-p-dark" style="font-size:11px">GitHub ↗</a>
+          <a href="https://linkedin.com" target="_blank" class="btn-o-dark" style="font-size:11px">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="skill-blocks">
+          <div class="skb"><div class="skb-lbl">Generative AI & LLMs</div><div class="sch"><span class="sc h">LangChain</span><span class="sc h">LlamaIndex</span><span class="sc h">Hugging Face</span><span class="sc h">RAG Pipelines</span><span class="sc">Vector DBs (Chroma/FAISS)</span><span class="sc">Prompt Engineering</span><span class="sc">Embeddings</span><span class="sc">Transformers</span><span class="sc">LLaVA</span><span class="sc">LLM Guardrails</span></div></div>
+          <div class="skb"><div class="skb-lbl">ML / Deep Learning</div><div class="sch"><span class="sc h">PyTorch</span><span class="sc h">TensorFlow</span><span class="sc h">Computer Vision (YOLOv8/DeepLab)</span><span class="sc">Explainable AI (Grad-CAM/SHAP)</span><span class="sc">Scikit-learn</span><span class="sc">GNNs</span><span class="sc">EfficientNet</span><span class="sc">OpenCV</span><span class="sc">Transfer Learning</span></div></div>
+          <div class="skb"><div class="skb-lbl">MLOps & Production Deployment</div><div class="sch"><span class="sc h">Kubernetes</span><span class="sc h">Docker</span><span class="sc h">FastAPI</span><span class="sc h">SageMaker</span><span class="sc">MLflow</span><span class="sc">CI/CD Pipelines</span><span class="sc">Node.js</span><span class="sc">Triton Inference Server</span><span class="sc">ONNX / TensorRT</span><span class="sc">Flask</span><span class="sc">Microservices</span></div></div>
+          <div class="skb"><div class="skb-lbl">Data Engineering & Cloud</div><div class="sch"><span class="sc h">AWS</span><span class="sc h">OCI</span><span class="sc h">Apache Spark</span><span class="sc h">Databricks</span><span class="sc">MongoDB Atlas</span><span class="sc">PostgreSQL / SQL</span><span class="sc">Apache Airflow</span><span class="sc">Power BI & Tableau</span><span class="sc">NumPy / Pandas</span><span class="sc">Rasterio</span></div></div>
+          <div class="skb"><div class="skb-lbl">Currently exploring</div><div class="sch"><span class="sc">Distributed Training (DeepSpeed)</span><span class="sc">Model Quantization</span><span class="sc">Vertex AI</span><span class="sc">LoRA / QLoRA</span><span class="sc">Agentic AI Workflows</span><span class="sc">Graph Databases (Neo4j)</span><span class="sc">TinyML / Edge AI</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rdr-divider"><div class="rdr-diamond"></div></div>
+
+<!-- ═══════════════════════════════ EXPERIENCE ═══════════════════════════════ -->
+<section class="sec" id="exp">
+  <div class="sec-in">
+    <div class="sec-hd rv"><div class="sec-num">03</div><h2 class="sec-title">Experience</h2></div>
+      <div class="exp-timeline rv">
+        
+        <!-- Experience Node 1 -->
+        <div class="exp-node">
+          <div class="exp-marker"></div>
+          <div class="exp-card">
+            <div class="exp-header-grid">
+              <div>
+                <h3 class="exp-title">Artificial Intelligence and Machine Learning Intern</h3>
+                <div class="exp-co">Vaisesika Consulting Pvt Ltd · Remote</div>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-period">May – Jun 2025</span>
+                <span class="exp-badge">AI / ML Intern</span>
+              </div>
+            </div>
+            <ul class="exp-ul">
+              <li>Designed and constructed robust end-to-end ML data pipelines in PyTorch, integrating automated feature engineering, multi-spectral band index normalization, and custom data loaders.</li>
+              <li>Executed large-scale hyperparameter tuning sweeps using Optuna, optimizing model learning rates, weight decays, and layer structures to boost overall validation accuracy by 8.4%.</li>
+              <li>Tracked and logged all experiments, weights, and loss metrics using MLflow, establishing a centralized registry for versioning model checkpoints.</li>
+              <li>Refactored legacy code into modular, OOP-compliant structures, eliminating performance bottlenecks in the pre-processing pipeline and reducing GPU memory overhead by 22%.</li>
+              <li>Authored comprehensive diagnostic performance reports, conducting trade-off analyses (latency vs. parameter size) to guide production edge deployment decisions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experience Node 2 -->
+        <div class="exp-node">
+          <div class="exp-marker"></div>
+          <div class="exp-card">
+            <div class="exp-header-grid">
+              <div>
+                <h3 class="exp-title">Data Analyst</h3>
+                <div class="exp-co">NLC India Limited · Neyveli, Tamil Nadu</div>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-period">Apr – May 2025</span>
+                <span class="exp-badge">Data Analytics</span>
+              </div>
+            </div>
+            <ul class="exp-ul">
+              <li>Engineered and optimized complex SQL queries and multi-table joins on large relational databases, reducing database response latency by 35% on high-frequency transactions.</li>
+              <li>Designed interactive, automated Power BI dashboards connecting directly to operational databases, replacing outdated manual spreadsheets and cutting executive reporting cycles by 40%.</li>
+              <li>Conducted comprehensive stakeholder interviews to translate business requirements into key performance indicators (KPIs), ensuring higher user adoption of analytical reports.</li>
+              <li>Conducted detailed exploratory data analysis (EDA) in Pandas to identify operational supply chain bottlenecks, presenting data-driven recommendations to plant managers.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+  </div>
+</section>
+
+<div class="rdr-divider"><div class="rdr-diamond"></div></div>
+
+<!-- ═══════════════════════════════ BOUNTIES ═══════════════════════════════ -->
+<section class="sec" id="bounties">
+  <div class="sec-in">
+    <div class="sec-hd rv"><div class="sec-num">04</div><h2 class="sec-title">Active Bounties<br>& Contracts</h2></div>
+    
+    <div class="bounty-grid">
+      
+      <!-- Card 1 -->
+      <div class="bounty-card rv">
+        <div class="bounty-stamp">HIGH PRIORITY</div>
+        <div class="bounty-header">BOUNTY 01</div>
+        <h3 class="bounty-name">Computer Vision & Edge AI</h3>
+        <p class="bounty-desc">Wanted for building real-time object detection, segmentation, and tracking systems. Expert at deploying vision models (YOLO, DeepLab, CNNs) on edge hardware with optimized inference runtimes.</p>
+        <div class="bounty-reward">REWARD: High-Performance Swarms</div>
+        <div class="bounty-targets">
+          <span>PyTorch</span><span>OpenCV</span><span>TensorRT</span><span>YOLOv8</span><span>Grad-CAM</span>
+        </div>
+        <a href="mailto:kevv282252@gmail.com?subject=Bounty%2001%20-%20Computer%20Vision" class="btn-p-dark" style="font-size:11px;text-align:center">Accept Contract</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bounty-card rv">
+        <div class="bounty-stamp">ACTIVE</div>
+        <div class="bounty-header">BOUNTY 02</div>
+        <h3 class="bounty-name">Generative AI & Agentic RAG</h3>
+        <p class="bounty-desc">Wanted for constructing advanced context-aware retrieval systems and autonomous multi-agent pipelines. Expert at integrating LLMs (Groq, LLaVA, OpenAI) with guardrails and optimized semantic vector spaces.</p>
+        <div class="bounty-reward">REWARD: Context-Aware Systems</div>
+        <div class="bounty-targets">
+          <span>LangChain</span><span>LlamaIndex</span><span>FAISS</span><span>LLaVA</span><span>Embeddings</span>
+        </div>
+        <a href="mailto:kevv282252@gmail.com?subject=Bounty%2002%20-%20Generative%20AI" class="btn-p-dark" style="font-size:11px;text-align:center">Accept Contract</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bounty-card rv">
+        <div class="bounty-stamp">OPEN FOR HIRE</div>
+        <div class="bounty-header">BOUNTY 03</div>
+        <h3 class="bounty-name">Data Pipelines & Cloud Architecture</h3>
+        <p class="bounty-desc">Wanted for engineering robust data pipelines and cloud infrastructure to process high-dimensional datasets. Expert at configuring databases, Spark streaming, and scalable task schedulers.</p>
+        <div class="bounty-reward">REWARD: Scalable Data Pipelines</div>
+        <div class="bounty-targets">
+          <span>AWS/OCI</span><span>Apache Spark</span><span>Databricks</span><span>MongoDB Atlas</span><span>Airflow</span>
+        </div>
+        <a href="mailto:kevv282252@gmail.com?subject=Bounty%2003%20-%20Data%20Pipelines" class="btn-p-dark" style="font-size:11px;text-align:center">Accept Contract</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="rdr-divider"><div class="rdr-diamond"></div></div>
+
+<!-- ═══════════════════════════════ CERTS + CONTACT ═══════════════════════════════ -->
+<div class="bot-grid">
+  <div class="bot-l">
+    <div class="sec-hd rv" style="margin-bottom:2.5rem"><div class="sec-num" style="font-size:3rem">05</div><h2 class="sec-title" style="font-size:1.9rem">Certs &<br>Awards</h2></div>
+    <div class="cert-list rv">
+
+      <div class="cert-item">
+        <div class="cert-ico">🏆</div>
+        <div class="cert-body">
+          <div class="cert-n">Best Project Award 2025</div>
+          <div class="cert-o">Christ University, Bengaluru</div>
+          <span class="cert-tag award">University Award</span>
+          <span class="cert-tag award">2025</span>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-ico">🔐</div>
+        <div class="cert-body">
+          <div class="cert-n">Cyber Forensics & Digital Investigation</div>
+          <div class="cert-o">Christ University, Bengaluru</div>
+          <span class="cert-tag forensics">Forensics</span>
+          <span class="cert-tag forensics">Digital Evidence</span>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-ico">☁️</div>
+        <div class="cert-body">
+          <div class="cert-n">OCI AI Foundations 2025</div>
+          <div class="cert-o">Oracle Cloud Infrastructure</div>
+          <span class="cert-tag cert">Cloud Certified</span>
+          <span class="cert-tag cert">AI / ML</span>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-ico">☁️</div>
+        <div class="cert-body">
+          <div class="cert-n">AWS Cloud Foundations 2025</div>
+          <div class="cert-o">Amazon Web Services Academy</div>
+          <span class="cert-tag cert">Cloud Certified</span>
+          <span class="cert-tag cert">2025</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bot-r" id="contact">
+    <div class="sec-hd rv" style="margin-bottom:1.5rem"><div class="sec-num" style="font-size:3rem">06</div><h2 class="sec-title" style="font-size:1.9rem">Hire Me.<br>Let's Build.</h2></div>
+
+    <div class="rv" style="margin-bottom:2rem">
+      <p style="font-size:15px;color:#ffffff;line-height:1.8;margin-bottom:0.75rem;font-family:'Arbutus Slab',serif">
+        I'm a final-year AI/ML engineer who ships things — from PyTorch training to Docker production. If you're looking for someone who can own a problem end-to-end, let's talk.
+      </p>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:1rem">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.12em;background:rgba(229,27,36,0.12);border:1px solid rgba(229,27,36,0.35);color:var(--rdr-red);padding:5px 12px;border-radius:2px">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--rdr-red);animation:blink 1.5s infinite;display:inline-block"></span>
+          OPEN TO ROLES
+        </span>
+        <span style="font-family:'Courier Prime',monospace;font-size:10px;color:var(--muted);letter-spacing:.04em">Bengaluru · Remote · Hybrid</span>
+      </div>
+    </div>
+
+    <div class="contact-links rv">
+      <a class="cl" href="mailto:kevv282252@gmail.com">
+        <div class="cl-left">
+          <div class="cl-icon">✉️</div>
+          <div><div class="cl-lbl">Drop a Mail</div><div class="cl-val">kevv282252@gmail.com</div></div>
+        </div>
+        <span class="cl-arr">↗</span>
+      </a>
+      <a class="cl" href="tel:+918778903610">
+        <div class="cl-left">
+          <div class="cl-icon">📞</div>
+          <div><div class="cl-lbl">Call Me</div><div class="cl-val">+91 87789 03610</div></div>
+        </div>
+        <span class="cl-arr">↗</span>
+      </a>
+      <a class="cl" href="https://linkedin.com" target="_blank">
+        <div class="cl-left">
+          <div class="cl-icon">💼</div>
+          <div><div class="cl-lbl">LinkedIn Profile</div><div class="cl-val">linkedin.com/in/kevin</div></div>
+        </div>
+        <span class="cl-arr">↗</span>
+      </a>
+      <a class="cl" href="https://github.com/Kev-seb" target="_blank">
+        <div class="cl-left">
+          <div class="cl-icon">🐙</div>
+          <div><div class="cl-lbl">GitHub — See My Code</div><div class="cl-val">github.com/Kev-seb</div></div>
+        </div>
+        <span class="cl-arr">↗</span>
+      </a>
+      <a class="cl" href="resume.html" target="_blank">
+        <div class="cl-left">
+          <div class="cl-icon">📄</div>
+          <div><div class="cl-lbl">Download Resume</div><div class="cl-val">Kevin_Sebastian_Resume.pdf</div></div>
+        </div>
+        <span class="cl-arr">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="ft-name">Kevin Sebastian</span>
+  <span class="ft-note">AI/ML Engineer · Christ University, Bengaluru · 2025</span>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.proj-row,.skb,.cl,.cert-item,.bounty-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('on');ring.classList.add('on')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('on');ring.classList.remove('on')});
+});
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+
+
+/* ── HERO PARALLAX & EMBERS SYSTEM ── */
+const hwm = document.getElementById('hwm');
+window.addEventListener('scroll',()=>{
+  if(hwm)hwm.style.transform=`translate(-50%,calc(-50% + ${window.scrollY*.27}px))`;
+});
+
+// Embers container
+const embersContainer = document.createElement('div');
+embersContainer.id = 'embers-container';
+document.body.appendChild(embersContainer);
+
+const emberCount = 35;
+const embers = [];
+
+for (let i = 0; i < emberCount; i++) {
+  const el = document.createElement('div');
+  el.className = 'ember';
+  
+  const size = Math.random() * 5 + 2; // 2px - 7px
+  const x = Math.random() * 100;
+  const y = Math.random() * 100;
+  const speed = Math.random() * 0.35 + 0.1;
+  const swaySpeed = Math.random() * 3 + 1.5;
+  const swayWidth = Math.random() * 25 + 10;
+  
+  const colors = ['#e51b24', '#c5a059', '#33322e', '#ff5c5c'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  
+  el.style.width = size + 'px';
+  el.style.height = size + 'px';
+  el.style.left = x + '%';
+  el.style.top = y + 'vh';
+  el.style.background = color;
+  el.style.opacity = (Math.random() * 0.35 + 0.08).toFixed(2);
+  if (color === '#c5a059' || color === '#e51b24' || color === '#ff5c5c') {
+    el.style.boxShadow = `0 0 ${size * 1.5}px ${color}`;
+  }
+  
+  embersContainer.appendChild(el);
+  embers.push({ el, y, speed, swaySpeed, swayWidth, xOffset: Math.random() * 100 });
+}
+
+let lastScrollY = window.scrollY;
+function animEmbers() {
+  const scrollY = window.scrollY;
+  const time = Date.now() * 0.0008; // slightly slower drift
+  
+  embers.forEach((emb) => {
+    // Parallax scroll reaction + vertical ash drift
+    let currentY = emb.y - (scrollY * emb.speed * 0.15) - (time * 15 * emb.speed);
+    
+    // Wrap around screen boundaries vertically
+    currentY = ((currentY % 100) + 100) % 100;
+    
+    // Horizontal sway
+    const sway = Math.sin(time * emb.swaySpeed + emb.xOffset) * emb.swayWidth;
+    
+    emb.el.style.transform = `translate3d(${sway}px, ${currentY - emb.y}vh, 0)`;
+  });
+  
+  requestAnimationFrame(animEmbers);
+}
+animEmbers();
+
+/* ── RUNNING HORSE SYSTEM ── */
+const horseContainer = document.createElement('div');
+horseContainer.id = 'rdr-horse-container';
+horseContainer.className = 'rdr-horse-container';
+horseContainer.innerHTML = `<img class="rdr-horse-img" src="muybridge_horse.gif" alt="Running Horse">`;
+document.body.appendChild(horseContainer);
+
+let lastScroll = window.scrollY;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  if (maxScroll <= 0) return;
+  
+  const scrollPercent = currentScroll / maxScroll;
+  const direction = currentScroll > lastScroll ? 'down' : 'up';
+  
+  const targetX = scrollPercent * (window.innerWidth + 480) - 240;
+  horseContainer.style.left = targetX + 'px';
+  
+  if (direction === 'down') {
+    horseContainer.style.transform = 'scaleX(1)';
+  } else {
+    horseContainer.style.transform = 'scaleX(-1)';
+  }
+  
+  lastScroll = currentScroll;
+});
+
+/* ── CLAUDE API SIMULATION ── */
+async function claude(sys,usr){
+  return new Promise((resolve) => {
+    const delay = Math.floor(Math.random() * 500) + 600; // 600ms - 1100ms simulation latency
+    setTimeout(() => {
+      resolve(generateMockResponse(sys, usr));
+    }, delay);
+  });
+}
+
+function generateMockResponse(system, prompt) {
+  const systemLower = (system || '').toLowerCase();
+  const parts = prompt.split('|').map(p => p.trim());
+  
+  // 1. Spectral Index Analyser
+  if (systemLower.includes('spectral indexing engine') || systemLower.includes('spectral index')) {
+    const crop = parts[0]?.replace(/^crop:?/i, '').trim() || 'Paddy (Oryza sativa)';
+    const ndviVal = parseFloat(parts[1]?.replace(/[^\d.]/g, '')) || 0.48;
+    const ndreVal = parseFloat(parts[2]?.replace(/[^\d.]/g, '')) || 0.18;
+
+    let ndviInterp = 'Healthy, high green leaf density';
+    let ndreInterp = 'Sufficient chlorophyll concentration';
+    let cropStress = 15;
+    let status = 'Photosynthetically active and structurally sound canopy showing healthy vegetative index response.';
+    let action = 'Maintain standard monitoring and irrigation schedule. Prepare for next standard fertilizer application.';
+
+    if (ndviVal < 0.3) {
+      ndviInterp = 'Severe stress, major canopy loss or structural damage';
+      cropStress = 85;
+      status = 'Severe vegetation collapse or damage detected. Urgent ground inspection required to determine biological root cause.';
+      action = 'Trigger immediate localized drone inspection. Check for systemic water log, severe blast infestation, or physical lodging.';
+    } else if (ndviVal < 0.5) {
+      ndviInterp = 'Moderate stress, chlorosis or sparse leaf canopy';
+      cropStress = 50;
+      status = 'Moderate vegetative stress detected. Suboptimal photosynthetic capacity and reduced chlorophyll efficiency observed.';
+      action = 'Increase irrigation volume by 15% in designated zones. Schedule early foliar nutrition application.';
+    } else if (ndviVal < 0.7) {
+      ndviInterp = 'Mild stress, early stage nitrogen limitation or moisture stress';
+      cropStress = 30;
+      status = 'Vegetation is mostly stable but exhibits localized micro-stress signatures in red edge reflectance bands.';
+      action = 'Apply targeted N-K fertilizer top-dressing. Calibrate soil sensors for moisture monitoring.';
+    }
+
+    if (ndreVal < 0.2) {
+      ndreInterp = 'Severe nitrogen/chlorophyll deficiency';
+      cropStress = Math.max(cropStress, 65);
+    } else if (ndreVal < 0.4) {
+      ndreInterp = 'Moderate nitrogen limitation';
+      cropStress = Math.max(cropStress, 40);
+    }
+
+    const savi = (ndviVal * 1.1).toFixed(2);
+    const evi = (ndviVal * 0.95).toFixed(2);
+
+    return `CROP: ${crop}
+NDVI: ${ndviVal} → ${ndviInterp}
+NDRE: ${ndreVal} → ${ndreInterp}
+SAVI: ${savi} → Enhanced soil noise suppression indicates canopy coverage
+EVI: ${evi} → Structural biomass index indicates moderate vegetative volume
+COMPOSITE STRESS SCORE: ${cropStress}
+AGRONOMIC STATUS: ${status}
+RECOMMENDED ACTION: ${action}`;
+  }
+
+  // 2. Disease Spread Forecaster (PDE)
+  if (systemLower.includes('disease spread forecasting') || systemLower.includes('fisher-kolmogorov')) {
+    const disease = parts[0]?.replace(/^disease:?/i, '').trim() || 'Pyricularia oryzae (Blast)';
+    const weather = parts[1]?.replace(/^weather:?/i, '').trim() || 'humid, 85% RH, 26°C, NE wind 12kmh';
+    const zonesStr = parts[2]?.replace(/^currently infected:?/i, '').replace(/zones?/i, '').trim() || '3 of 12';
+    const currentZones = parseInt(zonesStr) || 3;
+
+    let growthRate = 0.28;
+    let diffusion = 'D_xx=0.18, D_yy=0.06, D_xy=0.11 (Anisotropic wind-oriented propagation)';
+    let spreadVec = 'Northeast to Southwest (Driven by 12km/h wind velocity)';
+    let urgency = 'Moderate';
+    let day3 = Math.min(12, currentZones + 2);
+    let day7 = Math.min(12, currentZones + 5);
+    let window = 48;
+
+    if (weather.toLowerCase().includes('humid') || weather.toLowerCase().includes('85%') || weather.toLowerCase().includes('95%')) {
+      growthRate = 0.42;
+      diffusion = 'D_xx=0.29, D_yy=0.11, D_xy=0.22 (Accelerated humidity diffusion)';
+      urgency = 'High';
+      day3 = Math.min(12, currentZones + 4);
+      day7 = Math.min(12, Math.round(currentZones * 2.2));
+      window = 24;
+    } else if (weather.toLowerCase().includes('dry') || weather.toLowerCase().includes('45%')) {
+      growthRate = 0.12;
+      diffusion = 'D_xx=0.08, D_yy=0.04, D_xy=0.02 (Suppressed, near-isotropic propagation)';
+      urgency = 'Low';
+      day3 = Math.min(12, currentZones + 1);
+      day7 = Math.min(12, currentZones + 2);
+      window = 120;
+    }
+
+    return `PATHOGEN: ${disease}
+CURRENT INFECTION: ${zonesStr} zones affected
+GROWTH RATE r: ${growthRate} (Micro-climate humidity and temperature adjusted)
+DIFFUSION TENSOR D: [${diffusion}]
+DAY 3 FORECAST: ${day3} of 12 zones infected (±0.8 zones, PDE boundary convergence)
+DAY 7 FORECAST: ${day7} of 12 zones infected (±1.4 zones, saturation limit reached)
+SPREAD VECTOR: ${spreadVec}
+INTERVENTION WINDOW: ${window} hours until crop degradation threshold
+URGENCY: ${urgency}`;
+  }
+
+  // 3. RL Variable-Rate Prescription Optimizer
+  if (systemLower.includes('variable-rate') || systemLower.includes('q-learning')) {
+    const stress = parts[0]?.replace(/^stress:?/i, '').trim() || 'High stress (3 zones)';
+    const resources = parts[1]?.replace(/^resources:?/i, '').trim() || '250L fungicide, 80kg fertilizer, 3 UAVs';
+
+    let savings = '18%';
+    let yieldGain = '0.74';
+    let episodes = '12,500';
+    let cvar = '1.42 (Low downside risk)';
+    let plan = `  Zone A (High stress): [Fungicide: 120ml/sq.m, Fertilizer: 0.08kg/sq.m, priority: CRITICAL]
+  Zone B (Moderate stress): [Fungicide: 45ml/sq.m, Fertilizer: 0.04kg/sq.m, priority: MEDIUM]
+  Zone C (Low stress): [Fungicide: 0ml/sq.m, Fertilizer: 0.01kg/sq.m, priority: MONITOR]`;
+    let swarm = 'UAV-01 and UAV-02 assigned to high-stress sector; UAV-03 handling boundary spraying';
+
+    if (resources.toLowerCase().includes('constrained') || resources.toLowerCase().includes('150l')) {
+      savings = '28%';
+      yieldGain = '0.45';
+      episodes = '20,000 (Higher convergence difficulty under constraints)';
+      cvar = '0.98 (Elevated downside risk due to resource limits)';
+      plan = `  Zone A (High stress): [Fungicide: 85ml/sq.m, Fertilizer: 0.05kg/sq.m, priority: CRITICAL]
+  Zone B (Moderate stress): [Fungicide: 25ml/sq.m, Fertilizer: 0.02kg/sq.m, priority: HIGH]
+  Zone C (Low stress): [Fungicide: 0ml/sq.m, Fertilizer: 0.00kg/sq.m, priority: DELAYED]`;
+      swarm = 'UAV-01 prioritizes critical zones; UAV-02 coordinates sequential spot application';
+    } else if (resources.toLowerCase().includes('full fleet') || resources.toLowerCase().includes('400l')) {
+      savings = '12%';
+      yieldGain = '1.15';
+      episodes = '10,000';
+      cvar = '2.14 (Optimal return on investment)';
+      plan = `  Zone A (High stress): [Fungicide: 150ml/sq.m, Fertilizer: 0.10kg/sq.m, priority: CRITICAL]
+  Zone B (Moderate stress): [Fungicide: 60ml/sq.m, Fertilizer: 0.06kg/sq.m, priority: HIGH]
+  Zone C (Low stress): [Fungicide: 20ml/sq.m, Fertilizer: 0.03kg/sq.m, priority: LOW]`;
+      swarm = 'Swarm division active: UAV-01, UAV-02, and UAV-03 in formation spraying; UAV-04 and UAV-05 patrolling';
+    }
+
+    return `STRESS PROFILE: ${stress}
+AVAILABLE RESOURCES: ${resources}
+Q-LEARNING EPISODES: ${episodes}
+OPTIMIZED PRESCRIPTION:
+${plan}
+EXPECTED YIELD GAIN: ${yieldGain} t/ha
+INPUT COST SAVINGS vs UNIFORM: ${savings}
+CVaR (95% confidence): ${cvar}
+SWARM ASSIGNMENT: ${swarm}`;
+  }
+
+  // 4. Yield & GDD Forecast
+  if (systemLower.includes('yield forecasting') || systemLower.includes('growing degree day')) {
+    const growth = parts[0]?.replace(/^growth stage:?/i, '').trim() || 'Tillering stage (28 GDD)';
+    const heatDays = parts[1]?.replace(/^heat stress days (above 38c)?:?/i, '').trim() || '0';
+    const heatCount = parseInt(heatDays) || 0;
+
+    let biomass = 2.4;
+    let lueMax = 1.8;
+    let fpar = 0.65;
+    let sterility = '0.00';
+    let baseHi = 0.48;
+    let predYield = 5.2;
+    let conf = '4.9 - 5.5 t/ha';
+    let rec = 'Standard nitrogen top-dressing. Keep standing water depth at 5cm to optimize leaf expansion.';
+
+    if (growth.toLowerCase().includes('grain filling')) {
+      biomass = 8.6;
+      fpar = 0.88;
+      predYield = 7.1;
+      conf = '6.8 - 7.4 t/ha';
+      rec = 'Maintain field drainage. Monitor crop maturation closely for optimal harvest window.';
+    } else if (growth.toLowerCase().includes('flowering') || growth.toLowerCase().includes('anthesis')) {
+      biomass = 6.2;
+      fpar = 0.82;
+      predYield = 6.4;
+      conf = '6.0 - 6.8 t/ha';
+      rec = 'Critical pollination stage. Ensure maximum water availability to buffer spikelet microclimate.';
+    }
+
+    if (heatCount > 0) {
+      const penalty = (heatCount * 0.03).toFixed(2);
+      sterility = penalty;
+      const actualHi = (baseHi * (1 - penalty)).toFixed(3);
+      predYield = (predYield * (1 - penalty * 0.7)).toFixed(2);
+      conf = `${(predYield * 0.95).toFixed(2)} - ${(predYield * 1.05).toFixed(2)} t/ha`;
+      rec = `CRITICAL WARNING: Heat sterility active. Apply overnight sprinkler irrigation to reduce canopy temperature below the 38°C threshold.`;
+    }
+
+    return `GROWTH STAGE: ${growth}
+GDD ACCUMULATED: ${growth.includes('28') ? '340' : growth.includes('45') ? '610' : growth.includes('62') ? '920' : '1240'} GDD
+BIOMASS (above-ground): ${biomass} t/ha
+fPAR from NDVI: ${fpar}
+LUE_max: ${lueMax} gDM/MJ
+HEAT STRESS DAYS >38°C: ${heatCount}
+STERILITY PENALTY ?: ${sterility}
+HARVEST INDEX: ${(baseHi * (1 - parseFloat(sterility))).toFixed(3)}
+PREDICTED YIELD: ${predYield} t/ha
+YIELD CONFIDENCE INTERVAL: ${conf}
+RECOMMENDATION: ${rec}`;
+  }
+
+  // 5. AI Kitchen Recipe Generator
+  if (systemLower.includes('kitchen assistant recipe') || systemLower.includes('recipe engine')) {
+    const ing = parts[0]?.replace(/^detected by yolov8:?/i, '').trim() || 'paneer, tomato, onion';
+    const diet = parts[1]?.replace(/^diet:?/i, '').trim() || 'Vegetarian';
+    const time = parts[2]?.replace(/^time:?/i, '').trim() || 'Quick (under 20 min)';
+
+    return `DISH: Paneer Tomato Kadai
+CUISINE: North Indian • COOK TIME: ${time.includes('under 20') ? '15 min' : '30 min'} • SERVES: 2
+DIETARY: ${diet}
+
+INGREDIENTS (with quantities):
+- Paneer (Cottage cheese): 200g, cubed
+- Tomatoes: 2 medium, chopped
+- Onion: 1 large, sliced
+- Ginger-Garlic paste: 1 tbsp
+- Spices (Cumin, Turmeric, Chili, Garam Masala): 1 tsp each
+- Fresh Coriander: 2 tbsp, chopped
+
+STEPS:
+1. Heat oil in a pan, add sliced onions, and sauté until golden brown.
+2. Add ginger-garlic paste and chopped tomatoes; cook until oil separates.
+3. Stir in the ground spices and salt to taste, cooking for 2 minutes to release aromatics.
+4. Fold in the paneer cubes gently, adding 50ml of warm water, and simmer for 5 minutes.
+5. Garnish with chopped coriander and serve hot with flatbread or rice.
+
+YOLOv8 DETECTION NOTE: High confidence (0.92) on paneer and tomato; slightly lower (0.76) on ginger/garlic roots due to lighting conditions.
+TIP: Searing paneer in hot water for 5 minutes prior to cooking keeps it incredibly soft.`;
+  }
+
+  // 6. AI Kitchen YOLOv8 Detection Audit Simulator
+  if (systemLower.includes('simulating the yolov8 object detection') || systemLower.includes('detection audit')) {
+    const scene = parts[0]?.replace(/^scene:?/i, '').trim() || 'cluttered counter with ingredients';
+    const confVal = parseFloat(parts[1]?.replace(/^confidence threshold:?/i, '').trim()) || 0.45;
+
+    const allObjects = [
+      { name: 'egg', conf: 0.92, bbox: '[x=120, y=340, w=45, h=60]' },
+      { name: 'onion', conf: 0.81, bbox: '[x=210, y=380, w=80, h=85]' },
+      { name: 'tomato', conf: 0.88, bbox: '[x=290, y=370, w=70, h=70]' },
+      { name: 'garlic_bulb', conf: 0.58, bbox: '[x=400, y=410, w=40, h=40]' },
+      { name: 'oil_bottle', conf: 0.69, bbox: '[x=500, y=200, w=90, h=250]' },
+      { name: 'green_chili', conf: 0.38, bbox: '[x=180, y=390, w=15, h=70]' }
+    ];
+
+    const detected = allObjects.filter(o => o.conf >= confVal);
+    const suppressed = allObjects.filter(o => o.conf < confVal);
+
+    const detectedLines = detected.map(o => `  ${o.name}: conf=${o.conf.toFixed(2)}, bbox=${o.bbox}`).join('\n');
+    const suppressedNames = suppressed.map(o => o.name).join(', ') || 'None';
+    
+    return `SCENE ANALYSIS:
+The scene indicates a preparation counter in typical ambient kitchen lighting. Detections show raw ingredients clustered in the foreground.
+
+DETECTED OBJECTS (above threshold):
+${detectedLines || '  No objects detected above confidence threshold.'}
+
+SUPPRESSED BY NMS: tomato_duplicate (conf=0.74, overlapping bbox with tomato_01, IOU=0.82)
+BELOW THRESHOLD: ${suppressedNames}
+FALSE POSITIVE RISK: ${confVal < 0.4 ? 'High - overlapping bboxes on small green chili elements may trigger double-counting' : 'Low - high threshold maintains precise boundary boxes'}
+RECOMMENDED THRESHOLD: 0.50 (Filters out transient green chili noise while maintaining garlic/oil bottle detections)
+FINAL INGREDIENT LIST: ${detected.map(o => o.name).join(', ')}`;
+  }
+
+  // 7. SLMVT Diagram Explainer
+  if (systemLower.includes('self-learning multimodal vision tutor') || systemLower.includes('diagram explainer')) {
+    const diag = parts[0]?.replace(/^diagram:?/i, '').trim() || 'U-Net encoder-decoder';
+    const level = parts[1]?.replace(/^audience:?/i, '').trim() || 'Undergraduate student';
+    const depth = parts[2]?.replace(/^depth:?/i, '').trim() || 'Overview';
+
+    if (level.toLowerCase().includes('postgraduate') || depth.toLowerCase().includes('deep dive')) {
+      return `This diagram illustrates the sophisticated architecture of the ${diag}, which is a standard benchmark for semantic pixel-level segmentation. On the contracting encoder path, the network extracts deep spatial-hierarchical features through successive convolutional layers and max-pooling operations, reducing spatial dimensionality. On the symmetric expanding decoder path, transpose convolutions restore spatial resolution. Crucially, the horizontal skip connections concatenate high-resolution feature maps from the encoder directly into the decoder, preserving fine spatial details like boundaries that are otherwise lost during bottleneck downsampling. This mathematical combination of abstract semantic intelligence and precise spatial coordinates makes it exceptionally powerful for processing complex biomedical imagery or high-resolution multispectral UAV captures.`;
+    }
+
+    return `This diagram shows the layout of the ${diag}, which is a popular neural network design used for image segmentation. The architecture is shaped like a 'U' and is divided into two halves. The left side is the encoder, which shrinks the image to capture the overall context and features, similar to a standard classification network. The right side is the decoder, which expands the features back to the original image size. The most important feature is the set of horizontal connections, known as skip connections. These connections copy fine detail from the left side directly to the right side, helping the model pinpoint exactly where structures are located instead of losing that detail during scaling. In the real world, this is used for identifying tumors in medical scans or pinpointing crop stress spots in drone photos.`;
+  }
+
+  // 8. SLMVT OCR Q&A Engine
+  if (systemLower.includes('semantic search') || systemLower.includes('easyocr')) {
+    const ocr = parts[0]?.replace(/^easyocr( extracted text)?:?/i, '').trim() || 'Vin, R=10kΩ, C=100nF, Vout';
+    const query = parts[1]?.replace(/^student question:?/i, '').trim() || 'What frequency does this filter cut off?';
+
+    // Simple cutoff calculation if it looks like an RC filter
+    let answerText = `Based on the OCR labels indicating a resistor R and capacitor C, this circuit represents a classic passive RC filter. Given R = 10kΩ and C = 100nF, we can calculate the cutoff frequency using the formula f = 1 / (2 * pi * R * C). Plugging in the values, we get f = 1 / (2 * 3.14159 * 10,000 * 100e-9) which equals approximately 159 Hz. This cutoff frequency defines the transition boundary where the output signal power drops to half of its input value. In audio systems, this filter can be used to remove high-frequency noise or rumble.`;
+    
+    if (ocr.toLowerCase().includes('u-net') || query.toLowerCase().includes('skip')) {
+      answerText = `The OCR labels identify a U-Net encoder-decoder structure. The skip connections transfer spatial feature maps directly from the contracting path to the expanding path. This resolves the spatial loss caused by max pooling, allowing the decoder to accurately reconstruct boundary details. In segmentation, this is crucial for getting pixel-level precision.`;
+    }
+
+    return `OCR CONTEXT RETRIEVED: Resistor value R, capacitor value C, input Vin, output Vout (indicating an RC Low-Pass Filter)
+SEMANTIC MATCH SCORE: 0.94
+ANSWER: ${answerText}
+FOLLOW-UP SUGGESTION: Would you like to compute the phase shift of the output signal at this specific cutoff frequency?`;
+  }
+
+  // 9. Paddy Disease Detector
+  if (systemLower.includes('cnn crop classifier') || systemLower.includes('paddy disease detector')) {
+    const disease = parts[0]?.replace(/^disease target:?/i, '').trim() || 'blight';
+    const band = parts[1]?.replace(/^band:?/i, '').trim() || 'multispectral';
+    
+    let status = 'Positive';
+    let className = 'Bacterial Leaf Blight (BLB)';
+    let confidence = '96.4%';
+    let spectral = 'High reflectance drop in the red-edge band (705-740nm) indicating severe chlorophyll breakdown.';
+    let hotspots = '[x: 342, y: 118, radius: 14px], [x: 489, y: 256, radius: 22px]';
+    let treatment = 'Apply copper-based fungicides immediately and ensure clean field drainage.';
+    
+    if (disease === 'healthy') {
+      status = 'Negative';
+      className = 'Healthy Crop Area';
+      confidence = '99.1%';
+      spectral = 'Normal NDVI (0.78) and NDRE (0.42) levels indicating robust cell structures.';
+      hotspots = 'None detected (uniform pixel intensity)';
+      treatment = 'No immediate action. Continue standard crop health monitoring.';
+    } else if (disease === 'blast') {
+      className = 'Pyricularia oryzae (Blast)';
+      confidence = '94.8%';
+      spectral = 'Anisotropic drop in near-infrared (NIR) band due to necrotic cell wall collapses.';
+      hotspots = '[x: 104, y: 390, radius: 8px], [x: 215, y: 440, radius: 12px]';
+      treatment = 'Spray systemic fungicide (Tricyclazole) and avoid excessive nitrogen application.';
+    } else if (disease === 'brownspot') {
+      className = 'Brown Spot (Helminthosporium)';
+      confidence = '91.2%';
+      spectral = 'Localized micro-reflectance deficits corresponding to circular spots.';
+      hotspots = '[x: 512, y: 84, radius: 5px], [x: 620, y: 192, radius: 6px], [x: 440, y: 310, radius: 8px]';
+      treatment = 'Correct soil nutrient deficiencies (potassium) and spray mancozeb if severe.';
+    }
+    
+    if (band === 'rgb') {
+      confidence = '82.5% (Reduced spectral resolution without NIR/Red Edge bands)';
+      spectral = 'Standard visual band analysis. Lacks early cell stress identification capacity.';
+    }
+    
+    return `DETECTION STATUS: ${status}
+CLASSIFIED CLASS: ${className}
+CONFIDENCE SCORE: ${confidence}
+SPECTRAL ANALYSIS: ${spectral}
+GRAD-CAM HOTSPOTS: ${hotspots}
+RECOMMENDED TREATMENT: ${treatment}`;
+  }
+
+  // 10. PetVerse Simulator
+  if (systemLower.includes('petverse bot') || systemLower.includes('telegram bot api')) {
+    const name = parts[0]?.replace(/^pet:?/i, '').trim() || 'Bandit';
+    const cmd = parts[1]?.replace(/^command:?/i, '').trim() || '/status';
+    
+    let msg = `👾 Welcome to PetVerse! Your pet **${name}** is sleeping soundly. Send /wake to start playing.`;
+    let stats = `Level: 3 | XP: 140/300 | Hunger: 45/100 | Happiness: 80/100`;
+    let dbStatus = `SUCCESS: MongoDB Atlas connection verified. State synchronized.`;
+    
+    if (cmd.includes('/status')) {
+      msg = `🤖 *PET STATUS REPORT*\n\nMeet your pet **${name}**:\n• Status: Active & Ready\n• Personality: Curious Coder\n• Evolved: Baby stage (needs level 5)`;
+    } else if (cmd.includes('/feed')) {
+      msg = `🍖 *Yum!* You fed **${name}** a yummy coding snack.\n• Hunger reduced by 25 points.\n• +15 XP earned!`;
+      stats = `Level: 3 | XP: 155/300 | Hunger: 20/100 | Happiness: 85/100`;
+      dbStatus = `SUCCESS: MongoDB Atlas document updated (modified 1 record, transaction committed).`;
+    } else if (cmd.includes('/play')) {
+      msg = `⚽ *Wheee!* You played catch with **${name}** in the sandbox.\n• Happiness increased by 30 points.\n• +10 XP earned!`;
+      stats = `Level: 3 | XP: 150/300 | Hunger: 55/100 | Happiness: 100/100`;
+      dbStatus = `SUCCESS: MongoDB Atlas document updated (modified 1 record, transaction committed).`;
+    } else if (cmd.includes('/evolve')) {
+      msg = `⚠️ *EVOLUTION ERROR*\n\n**${name}** cannot evolve yet!\n• Current level: 3\n• Required level: 5\n\n_Keep feeding, playing, and training your pet to level up!_`;
+      dbStatus = `NO CHANGE: Document unchanged. Session validated successfully.`;
+    }
+    
+    return `PETVERSE BOT:
+---------------------------
+${msg}
+---------------------------
+STATS: ${stats}
+DB STATUS: ${dbStatus}`;
+  }
+
+  // Fallback default mock response
+  return `PROMPT RECEIVED: ${prompt.substring(0, 100)}...
+SYSTEM: ${system ? system.substring(0, 100) : 'None'}...
+RESPONSE SIMULATED: Detailed mock output generated successfully.`;
+}
+function load(id,on){
+  document.getElementById(id+'-btn').disabled=on;
+  document.getElementById(id+'-spin').classList[on?'add':'remove']('on');
+  if(on)document.getElementById(id+'-res').classList.remove('on');
+}
+function show(id,txt){const el=document.getElementById(id+'-res');el.textContent=txt;el.classList.add('on')}
+function err(id){show(id,'Demo requires an Anthropic API key to run. Connect your key to activate all live demos.')}
+
+/* ════ PROJECT 1: UAV DIGITAL TWIN ════ */
+
+async function runP1A(){
+  const crop=document.getElementById('p1-crop').value;
+  const ndvi=document.getElementById('p1-ndvi').value;
+  const ndre=document.getElementById('p1-ndre').value;
+  load('p1a',true);
+  try{
+    const out=await claude(
+      `You are the spectral indexing engine of a Predictive Digital Twin Framework for precision agriculture. You compute and interpret multi-spectral vegetation indices from 4-band UAV imagery (Green, Red, Red Edge, NIR). Given input parameters, compute and interpret the key indices. Respond in this exact format with no preamble:\n\nCROP: [name]\nNDVI: [value] → [interpretation]\nNDRE: [value] → [interpretation]\nSAVI: [estimated value] → [interpretation]\nEVI: [estimated value] → [interpretation]\nCOMPOSITE STRESS SCORE: [0–100]\nAGRONOMIC STATUS: [1-2 sentence field-level summary]\nRECOMMENDED ACTION: [specific agronomic action]\n\nBe scientifically precise and realistic.`,
+      `Crop: ${crop} | ${ndvi} | ${ndre}`
+    );
+    show('p1a',out);
+  }catch(e){err('p1a')}
+  load('p1a',false);
+}
+
+async function runP1B(){
+  const disease=document.getElementById('p1-disease').value;
+  const weather=document.getElementById('p1-weather').value;
+  const zones=document.getElementById('p1-zones').value||'3 of 12';
+  load('p1b',true);
+  try{
+    const out=await claude(
+      `You are the spatiotemporal disease spread forecasting engine of a UAV Digital Twin system. You model disease spread using anisotropic Fisher-Kolmogorov PDEs and directed GNNs. Given pathogen, meteorological conditions, and current infection zone count, output a realistic 7-day spread forecast. Format:\n\nPATHOGEN: [name]\nCURRENT INFECTION: [zones affected]\nGROWTH RATE r: [value] (humidity/temp adjusted)\nDIFFUSION TENSOR D: [anisotropic values, wind-skewed]\nDAY 3 FORECAST: [zones] (±[confidence])\nDAY 7 FORECAST: [zones] (±[confidence])\nSPREAD VECTOR: [primary wind direction]\nINTERVENTION WINDOW: [hours until critical threshold]\nURGENCY: [Low / Moderate / High / Critical]\n\nBe technically precise, citing how weather affects parameters.`,
+      `Disease: ${disease} | Weather: ${weather} | Currently infected: ${zones} zones`
+    );
+    show('p1b',out);
+  }catch(e){err('p1b')}
+  load('p1b',false);
+}
+
+async function runP1C(){
+  const stress=document.getElementById('p1-stress').value;
+  const resources=document.getElementById('p1-resource').value;
+  load('p1c',true);
+  try{
+    const out=await claude(
+      `You are the RL-based Variable-Rate Application (VRA) prescription optimizer of a UAV precision agriculture system. You use tabular Q-learning MDP with Monte Carlo CVaR rollouts to allocate resources across field zones. Given stress profile and available resources, output the optimized prescription plan. Format:\n\nSTRESS PROFILE: [summary]\nAVAILABLE RESOURCES: [summary]\nQ-LEARNING EPISODES: [N]\nOPTIMIZED PRESCRIPTION:\n  Zone A (High stress): [fungicide Xml, fertilizer Xkg, priority]\n  Zone B (Moderate): [amounts]\n  Zone C (Low): [amounts]\nEXPECTED YIELD GAIN: [X t/ha]\nINPUT COST SAVINGS vs UNIFORM: [X%]\nCVaR (95% confidence): [risk-adjusted ROI]\nSWARM ASSIGNMENT: [UAV allocation per zone]\n\nBe precise and show the optimization logic.`,
+      `Stress: ${stress} | Resources: ${resources}`
+    );
+    show('p1c',out);
+  }catch(e){err('p1c')}
+  load('p1c',false);
+}
+
+async function runP1D(){
+  const growth=document.getElementById('p1-growth').value;
+  const heatDays=document.getElementById('p1-heat').value;
+  load('p1d',true);
+  try{
+    const out=await claude(
+      `You are the yield forecasting engine of a UAV Digital Twin system using the Monteith Light Use Efficiency (LUE) model combined with Growing Degree Day (GDD) tracking. Apply heat sterility penalty when days exceed 38°C during reproductive stages. Format:\n\nGROWTH STAGE: [stage]\nGDD ACCUMULATED: [value]\nBIOMASS (above-ground): [X t/ha]\nfPAR from NDVI: [fraction]\nLUE_max: [value] gDM/MJ\nHEAT STRESS DAYS >38°C: [N]\nSTERILITY PENALTY κ: [value]\nHARVEST INDEX: [base HI × (1 − κ × days)]\nPREDICTED YIELD: [X t/ha]\nYIELD CONFIDENCE INTERVAL: [range]\nRECOMMENDATION: [irrigation or management action]\n\nUse realistic agro-scientific values for paddy.`,
+      `Growth stage: ${growth} | Heat stress days above 38°C: ${heatDays}`
+    );
+    show('p1d',out);
+  }catch(e){err('p1d')}
+  load('p1d',false);
+}
+
+/* ════ PROJECT 2: AI KITCHEN ════ */
+
+async function runKitchenA(){
+  const ing=document.getElementById('k-ing').value.trim();
+  if(!ing){alert('Enter some detected ingredients first.');return}
+  const diet=document.getElementById('k-diet').value;
+  const time=document.getElementById('k-time').value;
+  load('ka',true);
+  try{
+    const out=await claude(
+      `You are the AI Kitchen Assistant recipe engine. YOLOv8 has detected ingredients from a live camera frame. Given the detected items, dietary preference, and time constraint, output a practical recipe. Format:\n\nDISH: [name]\nCUISINE: [type] · COOK TIME: [X min] · SERVES: [N]\nDIETARY: [tag]\n\nINGREDIENTS (with quantities):\n- [item: quantity]\n\nSTEPS:\n1. [step]\n2. [step]\n3. [step]\n4. [step]\n5. [step if needed]\n\nYOLOv8 DETECTION NOTE: [one sentence on detection confidence or any ambiguous items]\nTIP: [one practical cooking tip]\n\nBe specific, practical. Under 220 words.`,
+      `Detected by YOLOv8: ${ing} | Diet: ${diet} | Time: ${time}`
+    );
+    show('ka',out);
+  }catch(e){err('ka')}
+  load('ka',false);
+}
+
+async function runKitchenB(){
+  const scene=document.getElementById('k-scene').value.trim();
+  if(!scene){alert('Describe a kitchen scene first.');return}
+  const conf=document.getElementById('k-conf').value;
+  load('kb',true);
+  try{
+    const out=await claude(
+      `You are simulating the YOLOv8 object detection pipeline of an AI Kitchen Assistant. Given a natural language description of a kitchen scene and a confidence threshold, output a realistic detection audit. Format:\n\nSCENE ANALYSIS:\nDETECTED OBJECTS (above threshold):\n  [class]: conf=[X.XX], bbox=[rough position]\n  [class]: conf=[X.XX], bbox=[rough position]\n  (continue for all detected items...)\n\nSUPPRESSED BY NMS: [any overlapping detections removed]\nBELOW THRESHOLD: [items present but not detected at this confidence]\nFALSE POSITIVE RISK: [Low/Medium/High — brief reason]\nRECOMMENDED THRESHOLD: [value and rationale]\nFINAL INGREDIENT LIST: [clean list for LLM prompt]\n\nBe technically realistic. Vary confidences 0.31–0.97.`,
+      `Scene: ${scene} | Confidence threshold: ${conf}`
+    );
+    show('kb',out);
+  }catch(e){err('kb')}
+  load('kb',false);
+}
+
+/* ════ PROJECT 3: SLMVT ════ */
+
+async function runSLMVTA(){
+  const diag=document.getElementById('s-diag').value.trim();
+  if(!diag){alert('Describe a diagram first.');return}
+  const level=document.getElementById('s-level').value;
+  const depth=document.getElementById('s-depth').value;
+  load('sa',true);
+  try{
+    const out=await claude(
+      `You are SLMVT — a Self-Learning Multimodal Vision Tutor. LLaVA has processed the uploaded diagram using attention-based visual embeddings, and EasyOCR has extracted any embedded text labels. You now generate an educational explanation tailored to the student's level and requested depth.\n\nWrite in flowing, engaging prose (no bullet points). Structure: identify what the diagram shows → explain the core concept → walk through key components or stages → give a real-world application or insight. Adapt vocabulary and mathematical depth to the specified audience. Under 200 words.`,
+      `Diagram: ${diag} | Audience: ${level} | Depth: ${depth}`
+    );
+    show('sa',out);
+  }catch(e){err('sa')}
+  load('sa',false);
+}
+
+async function runSLMVTB(){
+  const ocr=document.getElementById('s-ocr').value.trim();
+  const query=document.getElementById('s-query').value.trim();
+  if(!ocr||!query){alert('Fill in both OCR text and the student question.');return}
+  load('sb',true);
+  try{
+    const out=await claude(
+      `You are the semantic search and Q&A engine of SLMVT. EasyOCR has extracted text labels from an uploaded diagram image. A student has asked a question. Using the extracted text as your primary context (simulating embedding-based semantic retrieval), answer the student's question clearly and educationally.\n\nFormat:\nOCR CONTEXT RETRIEVED: [summarize the relevant extracted text]\nSEMANTIC MATCH SCORE: [0.0–1.0]\nANSWER: [clear educational answer grounded in the OCR context, 3–6 sentences]\nFOLLOW-UP SUGGESTION: [one related question to deepen understanding]\n\nBe precise and educational.`,
+      `EasyOCR extracted text: ${ocr} | Student question: ${query}`
+    );
+    show('sb',out);
+  }catch(e){err('sb')}
+  load('sb',false);
+}
+
+async function runP4A(){
+  const disease = document.getElementById('p4-disease-select').value;
+  const band = document.getElementById('p4-band-select').value;
+  load('p4', true);
+  try {
+    const out = await claude(
+      `You are the CNN crop classifier and Grad-CAM locator of the Paddy Disease Detector. Analyze the image band input and detect the disease spots. Respond in this exact format:\n\nDETECTION STATUS: [Positive/Negative]\nCLASSIFIED CLASS: [Disease Name]\nCONFIDENCE SCORE: [percentage]\nSPECTRAL ANALYSIS: [1-sentence index reflection analysis]\nGRAD-CAM HOTSPOTS: [coordinates of disease lesions]\nRECOMMENDED TREATMENT: [treatment action]\n\nKeep it structured.`,
+      `Disease target: ${disease} | Band: ${band}`
+    );
+    show('p4', out);
+  } catch(e) { err('p4') }
+  load('p4', false);
+}
+
+async function runP5A(){
+  const name = document.getElementById('p5-name').value.trim() || 'Bandit';
+  const cmd = document.getElementById('p5-cmd').value;
+  load('p5', true);
+  try {
+    const out = await claude(
+      `You are the Telegram Bot API and MongoDB game engine simulator for PetVerse. Given the player's pet name and command, output a mock Telegram chat bubble reply. Use simple ASCII art elements or retro symbols to make it look like a Telegram message. Format:\n\nPETVERSE BOT:\n---------------------------\n[Message body]\n---------------------------\nSTATS: [Level, Hunger, XP, Happiness]\nDB STATUS: [MongoDB Atlas write confirm]`,
+      `Pet: ${name} | Command: ${cmd}`
+    );
+    show('p5', out);
+  } catch(e) { err('p5') }
+  load('p5', false);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Sebastian — Resume | AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --accent: #c0392b;
+    --accent-light: #e8534a;
+    --muted: #555;
+    --border: #d0d0d0;
+    --bg-section: #f9f9f9;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: var(--ink);
+    background: #fff;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 36px 40px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.2rem;
+    align-items: start;
+    padding-bottom: 14px;
+    border-bottom: 2.5px solid var(--accent);
+    margin-bottom: 18px;
+  }
+  .header-name {
+    font-size: 28pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .header-name span { color: var(--accent); }
+  .header-role {
+    font-size: 11pt;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-end;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+  .header-contacts a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .contact-icon { font-size: 10px; }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 18px; }
+  .section-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary {
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #333;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item { margin-bottom: 13px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+  .exp-title {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .exp-period {
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .exp-company {
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .exp-ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .exp-ul li {
+    font-size: 10pt;
+    color: #333;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+  .exp-ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 9px;
+    top: 3px;
+  }
+
+  /* ── PROJECTS ── */
+  .proj-item { margin-bottom: 12px; }
+  .proj-item:last-child { margin-bottom: 0; }
+  .proj-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .proj-title {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .proj-link {
+    font-size: 8.5pt;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .proj-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 7.5pt;
+    background: #f3f3f3;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    padding: 1px 6px;
+    color: #444;
+  }
+  .proj-desc {
+    font-size: 9.5pt;
+    color: #444;
+    line-height: 1.6;
+  }
+  .proj-award {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 2px;
+    margin-left: 6px;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+  .skill-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 9.5pt;
+    line-height: 1.5;
+  }
+  .skill-cat {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+  .skill-vals {
+    color: #444;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item { margin-bottom: 8px; }
+  .edu-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+  .edu-degree { font-weight: 600; font-size: 10.5pt; }
+  .edu-period { font-size: 9pt; color: var(--muted); font-weight: 500; }
+  .edu-inst { font-size: 9.5pt; color: var(--accent); font-weight: 500; }
+
+  /* ── CERTS ── */
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .cert-pill {
+    font-size: 9.5pt;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cert-pill::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 9px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { padding: 20px 28px; font-size: 10pt; }
+    .header-name { font-size: 24pt; }
+    .no-break { page-break-inside: avoid; }
+    @page { margin: 0.4in 0.35in; size: A4; }
+  }
+
+  /* ── SCREEN ONLY ── */
+  @media screen {
+    body {
+      box-shadow: 0 2px 30px rgba(0,0,0,0.1);
+      border-radius: 4px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+    .print-btn {
+      display: block;
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(192,57,43,0.4);
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+      z-index: 999;
+    }
+    .print-btn:hover { background: #a93226; box-shadow: 0 6px 20px rgba(192,57,43,0.5); transform: translateY(-1px); }
+  }
+  @media print {
+    .print-btn { display: none; }
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 6px 0 10px; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">⬇ Download / Print PDF</button>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div>
+    <div class="header-name">Kevin <span>Sebastian</span></div>
+    <div class="header-role">AI / ML Engineer &nbsp;·&nbsp; Computer Vision &nbsp;·&nbsp; LLMs &nbsp;·&nbsp; Data Engineering</div>
+  </div>
+  <div class="header-contacts">
+    <div class="contact-row"><span class="contact-icon">📧</span><a href="mailto:kevv282252@gmail.com">kevv282252@gmail.com</a></div>
+    <div class="contact-row"><span class="contact-icon">📞</span>+91 87789 03610</div>
+    <div class="contact-row"><span class="contact-icon">🔗</span><a href="https://github.com/Kev-seb" target="_blank">github.com/Kev-seb</a></div>
+    <div class="contact-row"><span class="contact-icon">💼</span><a href="https://linkedin.com/in/kevin" target="_blank">linkedin.com/in/kevin</a></div>
+    <div class="contact-row"><span class="contact-icon">📍</span>Bengaluru, India</div>
+  </div>
+</div>
+
+<!-- ══ SUMMARY ══ -->
+<div class="section no-break">
+  <div class="section-title">Professional Summary</div>
+  <p class="summary">
+    AI/ML Engineer with hands-on experience building end-to-end computer vision systems, multimodal LLM pipelines, and production ML deployments. 
+    Designed a <strong>🏆 Best Project Award-winning</strong> Multi-UAV Digital Twin framework featuring DeepLabV3+ segmentation, Fisher-Kolmogorov PDE disease forecasting, and Q-Learning RL optimization. 
+    Comfortable across the full stack — from PyTorch model training to Docker/FastAPI production deployments. 
+    Interned at <strong>Vaisesika Consulting</strong> (AI/ML) and <strong>NLC India Limited</strong> (Data Analytics). 
+    Certified in <strong>OCI AI Foundations</strong> and <strong>AWS Cloud Foundations</strong>. 
+    Graduating <strong>April 2027</strong> from Christ University, Bengaluru · Open to full-time roles & internships.
+  </p>
+</div>
+
+<!-- ══ EXPERIENCE ══ -->
+<div class="section no-break">
+  <div class="section-title">Experience</div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div class="exp-title">Artificial Intelligence & Machine Learning Intern</div>
+      <div class="exp-period">May – Jun 2025</div>
+    </div>
+    <div class="exp-company">Vaisesika Consulting Pvt Ltd &nbsp;·&nbsp; Remote</div>
+    <ul class="exp-ul">
+      <li>Designed and built end-to-end ML data pipelines in PyTorch with automated feature engineering, multi-spectral band normalization, and custom data loaders.</li>
+      <li>Executed large-scale hyperparameter tuning sweeps using Optuna — boosted validation accuracy by <strong>8.4%</strong> across model configurations.</li>
+      <li>Tracked experiments, weights, and metrics with MLflow; established centralized model versioning and checkpoint registry.</li>
+      <li>Refactored legacy preprocessing code into modular OOP structures, reducing GPU memory overhead by <strong>22%</strong>.</li>
+      <li>Authored diagnostic reports analyzing latency vs. parameter-size trade-offs to guide production edge deployment decisions.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div class="exp-title">Data Analyst Intern</div>
+      <div class="exp-period">Apr – May 2025</div>
+    </div>
+    <div class="exp-company">NLC India Limited &nbsp;·&nbsp; Neyveli, Tamil Nadu</div>
+    <ul class="exp-ul">
+      <li>Engineered and optimized complex SQL queries and multi-table joins on large relational databases, reducing query latency by <strong>35%</strong>.</li>
+      <li>Designed automated Power BI dashboards connected to operational databases, cutting executive reporting cycles by <strong>40%</strong>.</li>
+      <li>Conducted stakeholder interviews to translate business needs into KPIs, improving adoption of analytical dashboards.</li>
+      <li>Performed exploratory data analysis (EDA) in Pandas to identify supply chain bottlenecks; presented recommendations to plant managers.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══ -->
+<div class="section">
+  <div class="section-title">Projects</div>
+
+  <div class="proj-item no-break">
+    <div class="proj-header">
+      <div class="proj-title">
+        Predictive Digital Twin Framework — Multi-UAV Swarm Precision Agriculture
+        <span class="proj-award">🏆 Best Project 2025</span>
+      </div>
+      <a class="proj-link" href="https://github.com/Kev-seb/Predictive-Digital-Twin-Framework-for-Multi-UAV-Swarm-Precision-Agriculture" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="proj-tags">
+      <span class="proj-tag">PyTorch</span>
+      <span class="proj-tag">DeepLabV3+</span>
+      <span class="proj-tag">Q-Learning RL</span>
+      <span class="proj-tag">Fisher-Kolmogorov PDE</span>
+      <span class="proj-tag">Grad-CAM XAI</span>
+      <span class="proj-tag">GNN</span>
+      <span class="proj-tag">ONNX</span>
+      <span class="proj-tag">Streamlit</span>
+    </div>
+    <p class="proj-desc">Enterprise-ready research platform ingesting 4-band multispectral UAV imagery for real-time NDVI/NDRE vegetative indexing, pixel-level semantic crop stress segmentation with Grad-CAM explainability, Fisher-Kolmogorov PDE disease spread forecasting, RL-based variable-rate application optimization, and GPU-accelerated spray drift simulation — streamed to a WebGL 3D dashboard. Won Best Project Award at Christ University 2025.</p>
+  </div>
+
+  <div class="proj-item no-break">
+    <div class="proj-header">
+      <div class="proj-title">AI Kitchen Assistant — YOLOv8 + RAG Recipe Generator</div>
+      <a class="proj-link" href="https://github.com/Kev-seb/AI-Kitchen-Assistant" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="proj-tags">
+      <span class="proj-tag">YOLOv8</span>
+      <span class="proj-tag">Groq LLM API</span>
+      <span class="proj-tag">RAG Pipeline</span>
+      <span class="proj-tag">Flask</span>
+      <span class="proj-tag">React Native (Expo)</span>
+      <span class="proj-tag">Docker</span>
+      <span class="proj-tag">OpenCV</span>
+    </div>
+    <p class="proj-desc">Real-time YOLOv8 object detection on live camera frames feeds a prompt-engineered Groq LLM for context-aware recipe generation — a detect → retrieve → generate RAG pipeline. Flask REST microservice backend + React Native frontend, fully containerized with Docker. Tuned NMS and confidence thresholds across 20+ ingredient classes for low false-positive performance on mobile hardware.</p>
+  </div>
+
+  <div class="proj-item no-break">
+    <div class="proj-header">
+      <div class="proj-title">SLMVT — Self-Learning Multimodal Vision Tutor</div>
+      <a class="proj-link" href="https://github.com/Kev-seb/Computer-Vision-Self-Learning-Multimodal-Vision-Tutor" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="proj-tags">
+      <span class="proj-tag">LLaVA</span>
+      <span class="proj-tag">HuggingFace Transformers</span>
+      <span class="proj-tag">EasyOCR</span>
+      <span class="proj-tag">Embeddings</span>
+      <span class="proj-tag">Semantic Search</span>
+      <span class="proj-tag">Flask</span>
+      <span class="proj-tag">PyTorch</span>
+    </div>
+    <p class="proj-desc">Zero-label diagram understanding — students upload a circuit/architecture diagram and receive explanations without prior labeling. LLaVA handles visual reasoning; EasyOCR extracts embedded text; both signals are fused via semantic embeddings for richer context retrieval. Flask web app with inference latency optimized for interactive feel.</p>
+  </div>
+
+  <div class="proj-item no-break">
+    <div class="proj-header">
+      <div class="proj-title">Multispectral Drone Paddy Disease Detector</div>
+      <a class="proj-link" href="https://github.com/Kev-seb/multispectral-drone-paddy-disease-detector" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="proj-tags">
+      <span class="proj-tag">PyTorch</span>
+      <span class="proj-tag">ResNet</span>
+      <span class="proj-tag">Grad-CAM</span>
+      <span class="proj-tag">UAV Imagery</span>
+      <span class="proj-tag">OpenCV</span>
+    </div>
+    <p class="proj-desc">Deep ConvNet classifier for Bacterial Leaf Blight, Blast, and Brown Spot detection using multispectral UAV imagery. Grad-CAM localization maps isolate disease hotspots with coordinate-level precision. Multi-spectral preprocessing filters soil noise; batch inference optimized for large-scale drone map stitching.</p>
+  </div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<div class="section no-break">
+  <div class="section-title">Skills & Technology Stack</div>
+  <div class="skills-grid">
+    <div class="skill-row">
+      <div class="skill-cat">Generative AI / LLMs</div>
+      <div class="skill-vals">LangChain, LlamaIndex, HuggingFace, RAG Pipelines, Vector DBs (FAISS/Chroma), Prompt Engineering, LLM Guardrails, Embeddings</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">ML / Deep Learning</div>
+      <div class="skill-vals">PyTorch, TensorFlow, Computer Vision (YOLOv8, DeepLabV3+), XAI (Grad-CAM, SHAP), Scikit-learn, GNNs, EfficientNet, Transfer Learning</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">MLOps & Deployment</div>
+      <div class="skill-vals">Docker, Kubernetes, FastAPI, Flask, SageMaker, MLflow, ONNX / TensorRT, Triton Inference Server, CI/CD, Microservices</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Data Engineering & Cloud</div>
+      <div class="skill-vals">AWS, OCI, Apache Spark, Databricks, MongoDB Atlas, PostgreSQL, Apache Airflow, Power BI, Pandas, NumPy, Rasterio</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-vals">Python, SQL, JavaScript, Node.js, C++</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Currently Learning</div>
+      <div class="skill-vals">LoRA / QLoRA Fine-tuning, DeepSpeed, Vertex AI, Agentic AI Workflows, TinyML / Edge AI, Neo4j</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="section no-break">
+  <div class="section-title">Education</div>
+  <div class="edu-item">
+    <div class="edu-header">
+      <div class="edu-degree">B.Tech — Electronics &amp; Computer Science Engineering</div>
+      <div class="edu-period">2023 – Apr 2027 (Expected)</div>
+    </div>
+    <div class="edu-inst">Christ University, Bengaluru, India</div>
+  </div>
+</div>
+
+<!-- ══ CERTIFICATIONS ══ -->
+<div class="section no-break">
+  <div class="section-title">Certifications & Awards</div>
+  <div class="certs-row">
+    <div class="cert-pill">🏆 Best Project Award 2025 — Christ University, Bengaluru</div>
+    <div class="cert-pill">OCI AI Foundations 2025 — Oracle Cloud Infrastructure</div>
+    <div class="cert-pill">AWS Cloud Foundations 2025 — Amazon Web Services Academy</div>
+  </div>
+</div>
+
+</body>
+</html>
